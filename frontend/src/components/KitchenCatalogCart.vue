@@ -866,64 +866,6 @@ onUnmounted(() => {
   border-top: 1px dashed var(--border-color);
 }
 
-.empty-state-box {
-  background: #ffffff;
-  border: 1px solid var(--border-color);
-  border-radius: var(--radius-lg);
-  padding: 48px 24px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.02);
-  width: 100%;
-}
-
-.empty-state-box.empty-state-compact {
-  background: transparent !important;
-  border: none !important;
-  box-shadow: none !important;
-  padding: 24px 16px;
-}
-
-.empty-state-icon {
-  width: 72px;
-  height: 72px;
-  border-radius: 50%;
-  background: rgba(139, 3, 19, 0.05);
-  color: var(--primary);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 2rem;
-  margin: 0 auto 16px auto;
-  flex-shrink: 0;
-}
-
-.empty-state-icon.empty-state-icon-sm {
-  width: 48px;
-  height: 48px;
-  font-size: var(--font-lg);
-  margin-bottom: 10px;
-}
-
-.empty-state-title {
-  font-size: var(--font-md);
-  font-weight: 700;
-  color: var(--text-primary);
-  margin-bottom: 6px;
-  line-height: 1.3;
-}
-
-.empty-state-desc {
-  font-size: var(--font-sm);
-  color: var(--text-secondary);
-  max-width: 440px;
-  margin: 0 auto;
-  line-height: 1.5;
-}
-
 .stock-prefix {
   display: none;
 }

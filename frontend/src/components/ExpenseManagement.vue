@@ -2280,29 +2280,4 @@ onMounted(() => {
     font-size: var(--font-xxs);
   }
 }
-
-/* 13. Loading Overlay */
-.content-loading-overlay {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: rgba(255, 255, 255, 0.75);
-  backdrop-filter: blur(3px);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  z-index: 60;
-  border-radius: var(--radius-md);
-  min-height: 250px;
-}
-
-.loading-box {
-  background: #ffffff;
-  border: 1px solid var(--border-color);
-  border-radius: var(--radius-md);
-  box-shadow: 0 4px 20px rgba(61, 27, 17, 0.12);
-  padding: 24px 36px;
-}
 </style>

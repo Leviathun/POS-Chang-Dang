@@ -3248,16 +3248,6 @@ onUnmounted(() => {
   border: 1px solid rgba(197, 118, 0, 0.25);
   font-weight: 500;
 }
-.bulk-hint-box {
-  background: rgba(139, 3, 19, 0.04);
-  border: 1px solid var(--border-color);
-  border-left: 4px solid var(--primary);
-  border-radius: var(--radius-md);
-  padding: var(--space-md);
-  display: flex;
-  gap: var(--space-sm);
-  align-items: flex-start;
-}
 
 /* ─── Lunch Benefit Checkbox Alignment ────────────────────── */
 .lunch-benefit-wrapper {
