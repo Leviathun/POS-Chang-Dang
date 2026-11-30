@@ -15,7 +15,7 @@
             <th class="col-price text-right">ราคาเบิก/หน่วย</th>
             <th class="col-qty text-center">{{ qtyColumnHeader }}</th>
             <th class="col-total text-right">รวมมูลค่า</th>
-            <th v-if="canAdjustItems" class="col-actions text-center" style="width: 140px;">การจัดการ</th>
+            <th v-if="canAdjustItems" class="col-actions text-center" style="width: 150px;">การจัดการ</th>
           </tr>
         </thead>
         <tbody>
@@ -41,12 +41,12 @@
               <button
                 v-if="it.quantity > 0"
                 type="button"
-                class="btn-action btn-action-edit btn-xs mx-auto"
+                class="btn-action btn-action-edit mx-auto"
                 title="ปรับยอดสินค้า / แจ้งของชำรุด"
                 @click="emit('adjust-item', it)"
               >
-                <i class="fa-solid fa-pen-to-square"></i>
-                <span>ปรับยอด/ของชำรุด</span>
+                <i class="fa-solid fa-sliders"></i>
+                <span>ปรับยอด</span>
               </button>
               <span v-else class="badge badge-neutral text-2xs">ยกเลิกแล้ว</span>
             </td>
@@ -98,11 +98,11 @@
         <div v-if="canAdjustItems && it.quantity > 0" class="flex justify-end pt-xs mt-xs border-t">
           <button
             type="button"
-            class="btn-action btn-action-edit btn-xs"
+            class="btn-action btn-action-edit"
             @click="emit('adjust-item', it)"
           >
-            <i class="fa-solid fa-pen-to-square"></i>
-            <span>ปรับยอด/ของชำรุด</span>
+            <i class="fa-solid fa-sliders"></i>
+            <span>ปรับยอด</span>
           </button>
         </div>
       </div>

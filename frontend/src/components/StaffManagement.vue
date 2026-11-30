@@ -180,8 +180,8 @@
             </span>
           </div>
           <div v-if="isAdminUser" style="margin-top: 2px;">
-            <button class="btn-action btn-action-edit w-full" style="height: 40px; font-size: var(--font-xs); font-weight: 600;" @click="openEditCompensationModal(emp)">
-              <i class="fa-solid fa-sliders mr-xs"></i> ปรับค่าแรงและสวัสดิการ
+            <button class="btn-action btn-action-edit w-full" @click="openEditCompensationModal(emp)">
+              <i class="fa-solid fa-sliders"></i> ปรับค่าแรง
             </button>
           </div>
         </div>
@@ -238,7 +238,7 @@
           <div style="font-size: var(--font-xxs); color: var(--text-tertiary);">
             <i class="fa-solid fa-circle-info text-primary mr-2xs" style="font-size: var(--font-xxs);"></i> คลิกที่ช่องวันที่เพื่อดูสรุปรายละเอียดประจำวัน
           </div>
-          <button type="button" class="picker-current-btn" style="height: 30px; padding: 0 10px; font-size: var(--font-xxs); white-space: nowrap;" @click="setCalendarCurrentMonth">
+          <button type="button" class="picker-current-btn" @click="setCalendarCurrentMonth">
             <i class="fa-solid fa-clock-rotate-left mr-2xs"></i> เดือนปัจจุบัน
           </button>
         </div>
@@ -381,14 +381,13 @@
             @change="onAttendanceDateChange"
           />
 
-          <button type="button" class="picker-current-btn" style="height: 38px; padding: 0 10px; font-size: var(--font-xs);" @click="setTodayAttendance">
+          <button type="button" class="picker-current-btn" @click="setTodayAttendance">
             วันนี้
           </button>
         </div>
 
         <button 
           class="btn btn-primary" 
-          style="height: 38px; font-size: var(--font-xs);"
           :disabled="savingAttendance || attendanceRecords.length === 0"
           @click="handleSaveAttendance"
         >
@@ -453,7 +452,7 @@
                   <div class="flex justify-center gap-xs flex-wrap">
                     <button 
                       type="button"
-                      class="btn btn-secondary btn-sm"
+                      class="btn btn-secondary"
                       :class="{ 'active-success': rec.status === 'present' }"
                       @click="rec.status = 'present'; rec.had_lunch_benefit = 1; if (!rec.daily_wage) rec.daily_wage = (rec.default_wage_rate || rec.wage_rate || 0);"
                     >
@@ -461,7 +460,7 @@
                     </button>
                     <button 
                       type="button"
-                      class="btn btn-secondary btn-sm"
+                      class="btn btn-secondary"
                       :class="{ 'active-warning': rec.status === 'leave_unpaid' }"
                       @click="rec.status = 'leave_unpaid'; rec.had_lunch_benefit = 0;"
                     >
@@ -469,7 +468,7 @@
                     </button>
                     <button 
                       type="button"
-                      class="btn btn-secondary btn-sm"
+                      class="btn btn-secondary"
                       :class="{ 'active-danger': rec.status === 'absent' }"
                       @click="rec.status = 'absent'; rec.had_lunch_benefit = 0;"
                     >
@@ -576,29 +575,29 @@
             <button 
               type="button"
               class="btn btn-secondary w-full"
-              style="padding: 9px 2px; font-size: var(--font-xs); height: 38px; border-radius: 8px; justify-content: center;"
+              style="padding-left: 4px; padding-right: 4px;"
               :class="{ 'active-success': rec.status === 'present' }"
               @click="rec.status = 'present'; rec.had_lunch_benefit = 1; if (!rec.daily_wage) rec.daily_wage = (rec.default_wage_rate || rec.wage_rate || 0);"
             >
-              <i class="fa-solid fa-circle-check mr-2xs"></i> มาทำงาน
+              <i class="fa-solid fa-circle-check"></i> มาทำงาน
             </button>
             <button 
               type="button"
               class="btn btn-secondary w-full"
-              style="padding: 9px 2px; font-size: var(--font-xs); height: 38px; border-radius: 8px; justify-content: center;"
+              style="padding-left: 4px; padding-right: 4px;"
               :class="{ 'active-warning': rec.status === 'leave_unpaid' }"
               @click="rec.status = 'leave_unpaid'; rec.had_lunch_benefit = 0;"
             >
-              <i class="fa-solid fa-calendar-xmark mr-2xs"></i> ลาหยุด
+              <i class="fa-solid fa-calendar-xmark"></i> ลาหยุด
             </button>
             <button 
               type="button"
               class="btn btn-secondary w-full"
-              style="padding: 9px 2px; font-size: var(--font-xs); height: 38px; border-radius: 8px; justify-content: center;"
+              style="padding-left: 4px; padding-right: 4px;"
               :class="{ 'active-danger': rec.status === 'absent' }"
               @click="rec.status = 'absent'; rec.had_lunch_benefit = 0;"
             >
-              <i class="fa-solid fa-user-xmark mr-2xs"></i> ขาดงาน
+              <i class="fa-solid fa-user-xmark"></i> ขาดงาน
             </button>
           </div>
 
@@ -772,7 +771,7 @@
           </div>
           <div v-if="isAdminUser" class="flex flex-between align-center staff-mobile-divider" style="margin-top: 0;">
             <span class="text-2xs text-secondary">โดย: {{ ev.creator_name || 'แอดมิน' }}</span>
-            <button class="btn-action btn-action-delete btn-xs" :disabled="deletingEventOtId === ev.id" @click="handleDeleteEventOt(ev.id)">
+            <button class="btn-action btn-action-delete" :disabled="deletingEventOtId === ev.id" @click="handleDeleteEventOt(ev.id)">
               <i v-if="deletingEventOtId === ev.id" class="fa-solid fa-spinner fa-spin"></i>
               <i v-else class="fa-solid fa-trash-can"></i>
               <span>{{ deletingEventOtId === ev.id ? ' กำลังลบ...' : ' ลบ' }}</span>
@@ -937,7 +936,7 @@
             <div v-if="isAdminUser">
               <button 
                 v-if="adv.status === 'pending'"
-                class="btn-action btn-action-delete btn-xs" 
+                class="btn-action btn-action-delete" 
                 :disabled="deletingAdvanceId === adv.id"
                 @click="handleDeleteAdvance(adv.id)"
               >
@@ -978,7 +977,7 @@
           <div style="font-size: var(--font-xxs); color: var(--text-tertiary);">
             <i class="fa-solid fa-circle-check text-success mr-2xs" style="font-size: var(--font-xxs);"></i> ตัดจ่ายเข้าบัญชีรายจ่ายสาขาอัตโนมัติเมื่อยืนยัน
           </div>
-          <button type="button" class="picker-current-btn" style="height: 30px; padding: 0 10px; font-size: var(--font-xxs); white-space: nowrap;" @click="setPayrollCurrentMonth">
+          <button type="button" class="picker-current-btn" @click="setPayrollCurrentMonth">
             <i class="fa-solid fa-clock-rotate-left mr-2xs"></i> เดือนปัจจุบัน
           </button>
         </div>
@@ -1118,8 +1117,8 @@
                     <span class="capsule-badge badge-success text-xs guarantee-capsule-badge">
                       <i class="fa-solid fa-shield-halved"></i> วางประกันแล้ว ({{ formatGuaranteeMonth(item.guarantee.deposit_date) }})
                     </span>
-                    <button class="btn btn-sm btn-secondary text-xs guarantee-capsule-btn" @click="openRefundGuaranteeModal(item.guarantee, item)">
-                      <i class="fa-solid fa-arrow-rotate-left mr-2xs text-primary"></i> คืนค่าประกัน ({{ formatGuaranteeMonth(item.guarantee.deposit_date) }})
+                    <button class="btn btn-secondary" @click="openRefundGuaranteeModal(item.guarantee, item)">
+                      <i class="fa-solid fa-arrow-rotate-left text-primary"></i> คืนค่าประกัน ({{ formatGuaranteeMonth(item.guarantee.deposit_date) }})
                     </button>
                   </div>
                   <!-- Case 2: Refunded -->
@@ -1153,7 +1152,7 @@
                     class="btn-action btn-action-primary"
                     @click="openPayModal(item)"
                   >
-                    <i class="fa-solid fa-money-bill-wave"></i> จ่ายเงิน
+                    <i class="fa-solid fa-money-bill-wave"></i> สั่งจ่าย
                   </button>
                   <span v-else class="text-xs text-muted font-bold">
                     <i class="fa-solid fa-circle-check text-success"></i> จ่ายครบแล้ว
@@ -1239,11 +1238,10 @@
             <div>
               <button 
                 v-if="item.history_payouts && item.history_payouts.length > 0"
-                class="btn btn-sm btn-secondary text-xs" 
-                style="padding: 4px 10px; font-size: 11.5px;"
+                class="btn btn-secondary" 
                 @click="openHistoryPayoutsModal(item)"
               >
-                <i class="fa-solid fa-receipt mr-2xs text-primary"></i> สลิป {{ item.payout_count_month }} รอบ
+                <i class="fa-solid fa-receipt text-primary"></i> สลิป {{ item.payout_count_month }} รอบ
               </button>
               <span v-else class="text-2xs text-muted">ยังไม่มีสลิปเดือนนี้</span>
             </div>
@@ -1253,20 +1251,18 @@
           <div class="flex gap-sm" style="margin-top: 2px;">
             <button 
               v-if="item.guarantee && item.guarantee.status === 'held'"
-              class="btn btn-secondary flex-1 text-xs" 
-              style="height: 40px; padding: 0 8px; font-size: 12.5px; font-weight: 600;"
+              class="btn btn-secondary flex-1" 
               @click="openRefundGuaranteeModal(item.guarantee, item)"
             >
-              <i class="fa-solid fa-arrow-rotate-left mr-2xs text-primary"></i> คืนประกัน
+              <i class="fa-solid fa-arrow-rotate-left text-primary"></i> คืนประกัน
             </button>
 
             <button 
               v-if="item.has_pending_payout" 
               class="btn btn-primary flex-1 font-bold"
-              style="height: 40px; font-size: 13.5px;"
               @click="openPayModal(item)"
             >
-              <i class="fa-solid fa-money-bill-wave mr-xs"></i> สั่งจ่ายค่าจ้าง
+              <i class="fa-solid fa-money-bill-wave"></i> สั่งจ่ายค่าจ้าง
             </button>
             <div v-else class="flex-1 text-center py-xs text-xs text-success font-bold" style="background: rgba(42, 157, 143, 0.1); border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center; height: 40px; font-size: var(--font-xs);">
               <i class="fa-solid fa-circle-check mr-2xs"></i> จ่ายครบแล้ว
@@ -1362,7 +1358,7 @@
               >
                 <i v-if="savingComp" class="fa-solid fa-spinner fa-spin"></i>
                 <i v-else class="fa-solid fa-floppy-disk"></i>
-                <span>{{ savingComp ? ' กำลังบันทึก...' : ' บันทึกข้อมูล' }}</span>
+                <span>{{ savingComp ? 'กำลังบันทึก...' : 'บันทึก' }}</span>
               </button>
             </div>
           </div>
@@ -1422,7 +1418,7 @@
               >
                 <i v-if="savingEventOt" class="fa-solid fa-spinner fa-spin"></i>
                 <i v-else class="fa-solid fa-tags"></i>
-                <span>{{ savingEventOt ? ' กำลังบันทึก...' : ' บันทึก OT อีเวนต์' }}</span>
+                <span>{{ savingEventOt ? 'กำลังบันทึก...' : 'บันทึก' }}</span>
               </button>
             </div>
           </div>
@@ -1567,7 +1563,7 @@
               >
                 <i v-if="savingAdvance" class="fa-solid fa-spinner fa-spin"></i>
                 <i v-else class="fa-solid fa-hand-holding-dollar"></i>
-                <span>{{ savingAdvance ? ' กำลังบันทึก...' : ' ยืนยันการเบิกเงิน' }}</span>
+                <span>{{ savingAdvance ? 'กำลังบันทึก...' : 'ยืนยันเบิกเงิน' }}</span>
               </button>
             </div>
           </div>
@@ -1630,23 +1626,22 @@
                     <!-- Day count stepper when multiple days are unpaid -->
                     <div 
                       v-if="payForm.pay_base_salary && (payingItem?.unpaid_days_worked > 1)" 
-                      class="flex align-center gap-2xs" 
-                      style="background: var(--bg-primary); padding: 2px 6px; border-radius: var(--radius-sm); border: 1px solid var(--border-color);"
+                      class="flex align-center gap-2xs"
                     >
                       <button 
                         type="button" 
-                        class="btn btn-xs btn-secondary" 
-                        style="padding: 0 6px; height: 22px; font-weight: bold;" 
+                        class="qty-btn minus" 
+                        style="width: 28px; height: 28px; font-size: var(--font-sm);" 
                         :disabled="payForm.days_to_pay <= 1"
                         @click.stop="adjustDaysToPay(-1)"
                       >-</button>
-                      <span class="text-xs font-bold px-xs" style="min-width: 44px; text-align: center;">
+                      <span class="text-xs font-bold px-xs tabular-nums" style="min-width: 52px; text-align: center;">
                         {{ payForm.days_to_pay }} / {{ payingItem?.unpaid_days_worked }} วัน
                       </span>
                       <button 
                         type="button" 
-                        class="btn btn-xs btn-secondary" 
-                        style="padding: 0 6px; height: 22px; font-weight: bold;" 
+                        class="qty-btn" 
+                        style="width: 28px; height: 28px; font-size: var(--font-sm);" 
                         :disabled="payForm.days_to_pay >= payingItem?.unpaid_days_worked"
                         @click.stop="adjustDaysToPay(1)"
                       >+</button>
@@ -1796,7 +1791,7 @@
               >
                 <i v-if="processingPayout" class="fa-solid fa-spinner fa-spin"></i>
                 <i v-else class="fa-solid fa-money-bill-wave"></i>
-                <span>{{ processingPayout ? ' กำลังบันทึก...' : ' ยืนยันจ่ายเงิน' }}</span>
+                <span>{{ processingPayout ? 'กำลังบันทึก...' : 'ยืนยันจ่ายเงิน' }}</span>
               </button>
             </div>
           </div>
@@ -1898,14 +1893,13 @@
                 <!-- Reversal Action Button (For active slips only, Admin only) -->
                 <div v-if="slip.status !== 'cancelled' && isAdminUser" class="mt-sm pt-xs flex justify-end" style="border-top: 1px dashed var(--border-color);">
                   <button 
-                    class="btn-action btn-action-primary" 
-                    style="height: 34px; min-width: auto; padding: 0 14px; font-size: var(--font-xs);"
+                    class="btn-action btn-action-delete" 
                     :disabled="reversingSlipId === slip.id"
                     @click="handleReversePayrollSlip(slip)"
                   >
                     <i v-if="reversingSlipId === slip.id" class="fa-solid fa-spinner fa-spin"></i>
                     <i v-else class="fa-solid fa-rotate-left"></i>
-                    <span>{{ reversingSlipId === slip.id ? 'กำลังยกเลิก...' : 'ยกเลิกสลิป & คืนยอด' }}</span>
+                    <span>{{ reversingSlipId === slip.id ? 'กำลังยกเลิก...' : 'ยกเลิก/คืน' }}</span>
                   </button>
                 </div>
               </div>
@@ -1988,7 +1982,7 @@
               >
                 <i v-if="savingRefund" class="fa-solid fa-spinner fa-spin"></i>
                 <i v-else class="fa-solid fa-arrow-rotate-left"></i>
-                <span>{{ savingRefund ? ' กำลังบันทึก...' : ' ยืนยันคืนเงินประกัน' }}</span>
+                <span>{{ savingRefund ? 'กำลังบันทึก...' : 'ยืนยันคืนประกัน' }}</span>
               </button>
             </div>
           </div>
@@ -3460,8 +3454,7 @@ onUnmounted(() => {
   border: 1px solid rgba(139, 3, 19, 0.25);
 }
 
-.guarantee-capsule-badge,
-.guarantee-capsule-btn {
+.guarantee-capsule-badge {
   width: 175px !important;
   min-width: 175px !important;
   height: 32px !important;

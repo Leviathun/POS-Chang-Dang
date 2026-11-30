@@ -248,7 +248,7 @@
                   <span class="font-bold text-primary text-md whitespace-nowrap">
                     <i class="fa-solid fa-credit-card" style="margin-right: 4px;"></i> ช่องทาง: {{ getPaymentMethodLabel(paymentMethod) }}
                   </span>
-                  <button class="btn btn-secondary btn-sm" @click="paymentMethod = null">
+                  <button class="btn btn-secondary" @click="paymentMethod = null">
                     <i class="fa-solid fa-arrow-left"></i> เปลี่ยนช่องทาง
                   </button>
                 </div>
@@ -329,10 +329,9 @@
 
                   <div>
                     <button 
-                      class="btn btn-primary btn-xl" 
+                      class="btn btn-primary w-full" 
                       :disabled="isCheckingOut || Number(enteredAmount) < netTotal"
                       @click="confirmCashPayment"
-                      style="width: 100%; display: inline-flex; align-items: center; justify-content: center; gap: 8px;"
                     >
                       <i v-if="isCheckingOut" class="fa-solid fa-spinner fa-spin"></i>
                       <i v-else class="fa-solid fa-circle-check"></i>

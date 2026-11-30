@@ -242,7 +242,6 @@
                 class="btn btn-primary" 
                 :disabled="!catForm.name || isSavingCat" 
                 @click="handleSaveCat"
-                style="flex: 1;"
               >
                 <i v-if="isSavingCat" class="fa-solid fa-spinner fa-spin"></i>
                 <i v-else class="fa-solid fa-floppy-disk"></i>
@@ -1146,13 +1145,6 @@ onUnmounted(() => {
     display: flex;
     align-items: center;
     justify-content: flex-end;
-  }
-  
-  .mobile-menu-card-actions .btn-action {
-    flex: 1;
-    height: 44px;
-    font-size: var(--font-sm);
-    justify-content: center;
   }
 }
 

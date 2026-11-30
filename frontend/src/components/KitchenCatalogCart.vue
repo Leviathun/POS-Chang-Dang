@@ -174,7 +174,7 @@
               <button
                 v-else
                 type="button"
-                class="btn-action btn-action-primary w-full"
+                class="btn btn-primary w-full"
                 :disabled="item.quantity <= 0"
                 @click.stop="addItem(item)"
               >
@@ -798,13 +798,6 @@ onUnmounted(() => {
   margin-top: auto;
 }
 
-.card-footer-actions > .btn-action {
-  height: 42px !important;
-  width: 100% !important;
-  font-size: var(--font-sm) !important;
-  min-width: unset !important;
-}
-
 .cart-sidebar {
   background: var(--card-bg, #ffffff);
   border: 1px solid var(--border-color);
@@ -990,7 +983,7 @@ onUnmounted(() => {
     display: inline !important;
   }
 
-  .card-footer-actions > .btn-action {
+  .card-footer-actions > .btn {
     height: 34px !important;
     min-height: 34px !important;
     font-size: var(--font-xs) !important;

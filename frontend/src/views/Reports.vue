@@ -2025,7 +2025,7 @@ watch(stockReasonFilter, () => {
   }, 220);
 });
 
-const normalizeLinkedName = (str) => String(str || '').replace(/ไส้/g, '').replace(/หมั่นโถว/g, 'หมั่นโถ').replace(/ไขเค็ม/g, 'ไข่เค็ม').replace(/\s+/g, '').trim();
+const normalizeLinkedName = (str) => String(str || '').replace(/ไส้/g, '').replace(/หมั่นโถว/g, 'หมั่นโถ').replace(/\s+/g, '').trim();
 
 const isLinkedRecipeCookPair = (deductLog, readyLog) => {
   if (!deductLog || !readyLog || deductLog.id === readyLog.id) return false;
@@ -2068,7 +2068,7 @@ const buildSyntheticCookDeductPartner = (readyLog) => {
   }
   if (name.includes('เปาทอด') || name.includes('เปาปิ้ง')) {
     let sourceName = 'ซาลาเปานึ่ง';
-    if (name.includes('ไข่เค็ม') || name.includes('ไขเค็ม')) sourceName = 'ซาลาเปาไส้หมูสับ ไข่เค็ม';
+    if (name.includes('ไข่เค็ม')) sourceName = 'ซาลาเปาไส้หมูสับ ไข่เค็ม';
     else if (name.includes('หมู')) sourceName = 'ซาลาเปาไส้หมูสับ';
     else if (name.includes('ถั่วดำ')) sourceName = 'ซาลาเปาไส้ถั่วดำ';
     else if (name.includes('ครีม')) sourceName = 'ซาลาเปาไส้ครีม';

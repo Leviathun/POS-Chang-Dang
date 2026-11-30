@@ -142,7 +142,7 @@
         </div>
         <div class="empty-state-title">สาขายังไม่มีประวัติการขอเบิกของ</div>
         <div class="empty-state-desc mb-md">คลิกแท็บ "เลือกของเบิก" ด้านบนเพื่อเริ่มยื่นคำขอเบิกชิ้นแรก</div>
-        <button class="btn btn-primary btn-md flex align-center gap-xs" @click="currentTab = 'shop'">
+        <button class="btn btn-primary" @click="currentTab = 'shop'">
           <i class="fa-solid fa-cart-plus"></i>
           <span>ไปที่หน้าเลือกของเบิก</span>
         </button>

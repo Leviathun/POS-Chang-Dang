@@ -836,15 +836,6 @@ onMounted(() => {
     display: flex;
     align-items: center;
   }
-  
-  .mobile-stock-card-actions .btn {
-    width: 100% !important;
-    height: 44px !important;
-    font-size: var(--font-sm) !important;
-    justify-content: center !important;
-    padding: 0 !important;
-    margin: 0 !important;
-  }
 }
 
 /* --- Stock Item --- */
@@ -912,18 +903,6 @@ onMounted(() => {
   gap: var(--space-xs);
   flex-wrap: wrap;
   justify-content: center;
-}
-
-.stock-actions .btn {
-  padding: 10px 18px !important;
-  font-size: var(--font-sm) !important;
-  font-weight: var(--font-weight-semibold) !important;
-  min-height: 44px !important;
-  display: inline-flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  border-radius: var(--radius-md) !important;
-  gap: 4px !important;
 }
 
 /* --- Stock History / Logs --- */
