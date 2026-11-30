@@ -122,12 +122,12 @@
               </span>
             </td>
             <td class="text-center" style="padding: 18px var(--space-md); vertical-align: middle; white-space: nowrap;">
-              <div class="flex flex-col align-center justify-center" style="gap: 6px; width: 100%;">
-                <button class="btn-action btn-action-edit" style="width: 180px;" @click="openOpeningCashModal(session)">
-                  <i class="fa-solid fa-coins"></i> กรอกยอดเงินทอน
+              <div class="flex align-center justify-center gap-sm">
+                <button class="btn-action btn-action-edit" @click="openOpeningCashModal(session)">
+                  <i class="fa-solid fa-coins"></i> เงินทอน
                 </button>
-                <button class="btn-action btn-action-primary" style="width: 180px;" @click="openAuditModal(session)">
-                  <i class="fa-solid fa-circle-check"></i> ปิดยอดประจำวัน
+                <button class="btn-action btn-action-primary" @click="openAuditModal(session)">
+                  <i class="fa-solid fa-circle-check"></i> ปิดยอด
                 </button>
               </div>
             </td>
@@ -205,10 +205,10 @@
         <!-- Card Actions: Buttons (Equal Width and Height) -->
         <div class="cash-card-actions">
           <button class="btn-action btn-action-edit flex-1" @click="openOpeningCashModal(session)">
-            <i class="fa-solid fa-coins" style="font-size: var(--font-sm);"></i> กรอกยอดเงินทอน
+            <i class="fa-solid fa-coins"></i> เงินทอน
           </button>
           <button class="btn-action btn-action-primary flex-1" @click="openAuditModal(session)">
-            <i class="fa-solid fa-circle-check" style="font-size: var(--font-sm);"></i> ปิดยอดประจำวัน
+            <i class="fa-solid fa-circle-check"></i> ปิดยอด
           </button>
         </div>
       </div>
@@ -253,7 +253,7 @@
                 <label class="form-label font-bold" style="margin: 0;">เครื่องช่วยนับเงิน</label>
                 <button 
                   type="button" 
-                  class="btn btn-secondary btn-sm" 
+                  class="btn btn-secondary" 
                   :class="{ 'active': showCalculatorHelper }"
                   @click="toggleCalculatorHelper"
                 >
@@ -264,23 +264,23 @@
               <div v-if="showCalculatorHelper" class="calculator-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 8px; background: var(--bg-secondary); border: 1px dashed var(--border-color); padding: 12px; border-radius: var(--radius-md); margin-top: 6px;">
                 <div v-for="denom in denominations" :key="denom.value" class="denom-card" style="background: var(--card-bg); border: 1px solid var(--border-color); border-radius: var(--radius-sm); padding: 8px; display: flex; flex-direction: column; align-items: center; gap: 6px;">
                   <span class="font-bold text-primary text-xs">{{ denom.label }}</span>
-                  <div style="display: flex; align-items: center; gap: 2px; width: 100%; justify-content: center;">
-                    <button type="button" class="btn btn-secondary btn-sm" style="min-width: 28px; height: 28px; padding: 0;" @click="decrementDenom(denom)">-</button>
+                  <div style="display: flex; align-items: center; gap: 4px; width: 100%; justify-content: center;">
+                    <button type="button" class="qty-btn minus" style="width: 28px; height: 28px;" @click="decrementDenom(denom)">-</button>
                     <input 
                       type="number" 
-                      class="form-input text-center" 
+                      class="form-input text-center tabular-nums" 
                       style="padding: 2px; font-size: var(--font-sm); width: 44px; text-align: center; height: 28px;" 
                       min="0" 
                       v-model.number="denom.count" 
                       @input="calculateTotalFromDenoms"
                     />
-                    <button type="button" class="btn btn-secondary btn-sm" style="min-width: 28px; height: 28px; padding: 0;" @click="incrementDenom(denom)">+</button>
+                    <button type="button" class="qty-btn" style="width: 28px; height: 28px;" @click="incrementDenom(denom)">+</button>
                   </div>
                   <span class="text-secondary text-xs font-bold">{{ formatCurrency(denom.count * denom.value) }}</span>
                 </div>
                 <div style="grid-column: 1 / -1; border-top: 1px dashed var(--border-color); padding-top: var(--space-xs); display: flex; justify-content: space-between; align-items: center; font-weight: 700; margin-top: 8px;">
                   <span class="text-sm text-primary">ยอดคำนวณรวม: <span class="text-primary font-bold text-base">{{ formatCurrency(calculatorTotalSum) }}</span></span>
-                  <button type="button" class="btn btn-primary btn-sm" @click="useCalculatorSum">ใช้ยอดนี้</button>
+                  <button type="button" class="btn btn-primary" @click="useCalculatorSum">ใช้ยอดนี้</button>
                 </div>
               </div>
             </div>
@@ -360,7 +360,7 @@
               <button class="btn btn-primary flex-1" @click="submitOpeningCash" :disabled="openingCashInput === '' || openingCashInput === null || openingCashInput < 0 || savingOpeningCash">
                 <i v-if="savingOpeningCash" class="fa-solid fa-spinner fa-spin"></i>
                 <i v-else class="fa-solid fa-floppy-disk"></i>
-                <span>{{ savingOpeningCash ? ' กำลังบันทึก...' : ' บันทึกเงินทอน' }}</span>
+                <span>{{ savingOpeningCash ? 'กำลังบันทึก...' : 'บันทึก' }}</span>
               </button>
             </div>
           </div>
@@ -570,16 +570,6 @@ onMounted(() => {
 </script>
 
 <style scoped>
-.bulk-hint-box {
-  background: rgba(139, 3, 19, 0.04);
-  border: 1px solid var(--border-color);
-  border-left: 4px solid var(--primary);
-  border-radius: var(--radius-md);
-  padding: var(--space-md);
-  display: flex;
-  gap: var(--space-sm);
-  align-items: flex-start;
-}
 .cash-audit-mobile-list {
   display: none;
 }
@@ -659,38 +649,6 @@ onMounted(() => {
   gap: 10px;
   margin-top: 6px;
 }
-.cash-card-actions .btn,
-.cash-card-actions button {
-  flex: 1 1 0;
-  width: 50%;
-  height: 42px !important;
-  font-size: var(--font-xs) !important;
-  font-weight: 700 !important;
-  border-radius: 8px !important;
-  display: inline-flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  gap: 6px !important;
-  padding: 0 8px !important;
-  box-sizing: border-box !important;
-}
-.cash-card-actions .btn-secondary {
-  background: #ffffff !important;
-  color: var(--text-primary) !important;
-  border: 1.5px solid var(--border-color) !important;
-  box-shadow: 0 1px 3px rgba(0,0,0,0.04) !important;
-}
-.cash-card-actions .btn-secondary:hover {
-  background: rgba(139, 3, 19, 0.04) !important;
-  border-color: var(--primary) !important;
-  color: var(--primary) !important;
-}
-.cash-card-actions .btn-primary {
-  background: var(--primary) !important;
-  color: #ffffff !important;
-  border: 1.5px solid var(--primary) !important;
-  box-shadow: 0 2px 6px rgba(139,3,19,0.2) !important;
-}
 .diff-badge {
   padding: 2px 6px;
   border-radius: 4px;
@@ -709,28 +667,4 @@ onMounted(() => {
   background: rgba(255,59,48,0.15);
 }
 
-/* Loading Overlay */
-.content-loading-overlay {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: rgba(255, 255, 255, 0.75);
-  backdrop-filter: blur(3px);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  z-index: 60;
-  border-radius: var(--radius-md);
-  min-height: 250px;
-}
-
-.loading-box {
-  background: #ffffff;
-  border: 1px solid var(--border-color);
-  border-radius: var(--radius-md);
-  box-shadow: 0 4px 20px rgba(61, 27, 17, 0.12);
-  padding: 24px 36px;
-}
 </style>

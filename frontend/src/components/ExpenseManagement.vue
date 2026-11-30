@@ -79,7 +79,7 @@
           <div class="payment-toggle-fullwidth">
             <button 
               type="button" 
-              class="payment-toggle-btn"
+              class="btn btn-secondary w-full"
               :class="{ 'active': expenseForm.payment_method === 'cash' }"
               @click="expenseForm.payment_method = 'cash'"
             >
@@ -87,7 +87,7 @@
             </button>
             <button 
               type="button" 
-              class="payment-toggle-btn"
+              class="btn btn-secondary w-full"
               :class="{ 'active': expenseForm.payment_method === 'transfer' }"
               @click="expenseForm.payment_method = 'transfer'"
             >
@@ -114,12 +114,12 @@
           </div>
           <!-- Quick Amount Buttons under input -->
           <div class="quick-amount-buttons-full">
-            <button type="button" class="btn btn-secondary btn-xs tabular-nums" @click="addAmount(50)">+50</button>
-            <button type="button" class="btn btn-secondary btn-xs tabular-nums" @click="addAmount(100)">+100</button>
-            <button type="button" class="btn btn-secondary btn-xs tabular-nums" @click="addAmount(200)">+200</button>
-            <button type="button" class="btn btn-secondary btn-xs tabular-nums" @click="addAmount(500)">+500</button>
-            <button type="button" class="btn btn-secondary btn-xs tabular-nums" @click="addAmount(1000)">+1,000</button>
-            <button type="button" class="btn btn-outline-danger btn-xs" @click="expenseForm.amount = null">ล้างยอด</button>
+            <button type="button" class="btn btn-secondary tabular-nums" @click="addAmount(50)">+50</button>
+            <button type="button" class="btn btn-secondary tabular-nums" @click="addAmount(100)">+100</button>
+            <button type="button" class="btn btn-secondary tabular-nums" @click="addAmount(200)">+200</button>
+            <button type="button" class="btn btn-secondary tabular-nums" @click="addAmount(500)">+500</button>
+            <button type="button" class="btn btn-secondary tabular-nums" @click="addAmount(1000)">+1,000</button>
+            <button type="button" class="btn btn-outline-danger" @click="expenseForm.amount = null">ล้างยอด</button>
           </div>
         </div>
 
@@ -141,7 +141,7 @@
             </div>
             <button 
               type="button" 
-              class="btn-add-memo-preset" 
+              class="btn btn-primary" 
               :disabled="!expenseForm.note || !expenseForm.note.trim()"
               @click="addCustomPreset"
               title="เพิ่มเป็นปุ่มบันทึกช่วยจำ"
@@ -532,7 +532,7 @@
                 </span>
                 <button 
                   v-else-if="item.type === 'expense' || item.type === 'waste_loss' || item.type === 'credit_loss'"
-                  class="btn-action btn-action-delete btn-xs"
+                  class="btn-action btn-action-delete"
                   :disabled="reversingEntryId === item.entryKey"
                   @click="handleReverseEntry(item)"
                 >
@@ -1628,74 +1628,12 @@ onMounted(() => {
   gap: var(--space-md, 12px);
 }
 
-.payment-toggle-btn {
-  background: #ffffff;
-  border: 1.5px solid var(--border-color);
-  border-radius: var(--radius-md, 12px);
-  padding: var(--space-md, 12px) var(--space-lg, 16px);
-  font-size: var(--font-sm);
-  font-weight: var(--font-weight-bold, 700);
-  color: var(--text-secondary);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: var(--space-sm, 8px);
-  cursor: pointer;
-  transition: all var(--transition-fast, 0.15s ease);
-  min-height: 48px;
-}
-
-.payment-toggle-btn:hover {
-  border-color: var(--primary-light);
-}
-
-.payment-toggle-btn.active {
-  background: var(--primary);
-  color: #ffffff;
-  border-color: var(--primary);
-  box-shadow: 0 3px 10px var(--primary-glow, rgba(139, 3, 19, 0.25));
-}
-
 /* 5. Inputs & Quick Buttons Full Row */
 .memo-input-wrapper {
   display: flex;
   align-items: center;
   gap: var(--space-sm, 8px);
   width: 100%;
-}
-
-.btn-add-memo-preset {
-  height: 46px;
-  width: 48px;
-  min-width: 48px;
-  background: var(--primary);
-  border: 1.5px solid var(--primary);
-  border-radius: var(--radius-md, 12px);
-  color: #ffffff;
-  font-size: var(--font-md);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  transition: all var(--transition-fast, 0.15s ease);
-  flex-shrink: 0;
-}
-
-.btn-add-memo-preset:hover:not(:disabled) {
-  background: var(--primary-dark, #6b020f);
-  border-color: var(--primary-dark, #6b020f);
-  box-shadow: 0 3px 10px var(--primary-glow, rgba(139, 3, 19, 0.25));
-  transform: translateY(-1px);
-}
-
-.btn-add-memo-preset:active:not(:disabled) {
-  transform: translateY(0);
-}
-
-.btn-add-memo-preset:disabled {
-  opacity: 0.45;
-  cursor: not-allowed;
-  transform: none;
 }
 
 .input-with-icon {
@@ -2341,30 +2279,5 @@ onMounted(() => {
     height: 24px;
     font-size: var(--font-xxs);
   }
-}
-
-/* 13. Loading Overlay */
-.content-loading-overlay {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: rgba(255, 255, 255, 0.75);
-  backdrop-filter: blur(3px);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  z-index: 60;
-  border-radius: var(--radius-md);
-  min-height: 250px;
-}
-
-.loading-box {
-  background: #ffffff;
-  border: 1px solid var(--border-color);
-  border-radius: var(--radius-md);
-  box-shadow: 0 4px 20px rgba(61, 27, 17, 0.12);
-  padding: 24px 36px;
 }
 </style>

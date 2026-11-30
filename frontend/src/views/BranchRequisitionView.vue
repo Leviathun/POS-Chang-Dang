@@ -142,7 +142,7 @@
         </div>
         <div class="empty-state-title">สาขายังไม่มีประวัติการขอเบิกของ</div>
         <div class="empty-state-desc mb-md">คลิกแท็บ "เลือกของเบิก" ด้านบนเพื่อเริ่มยื่นคำขอเบิกชิ้นแรก</div>
-        <button class="btn btn-primary btn-md flex align-center gap-xs" @click="currentTab = 'shop'">
+        <button class="btn btn-primary" @click="currentTab = 'shop'">
           <i class="fa-solid fa-cart-plus"></i>
           <span>ไปที่หน้าเลือกของเบิก</span>
         </button>
@@ -515,108 +515,6 @@ onMounted(() => {
 .my-orders-layout,
 .orders-list {
   width: 100%;
-}
-
-.order-card {
-  border: 1px solid var(--border-color);
-  background: var(--card-bg);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-sm);
-  transition: transform var(--transition-base), box-shadow var(--transition-base);
-}
-
-.order-card:hover {
-  box-shadow: var(--shadow-md);
-}
-
-.order-card-pending {
-  border-left: 5px solid var(--warning) !important;
-}
-
-.order-card-dispatched {
-  border-left: 5px solid var(--info) !important;
-}
-
-.order-card-received {
-  border-left: 5px solid var(--success) !important;
-}
-
-.order-card-header {
-  border-bottom: 1px solid var(--border-color);
-}
-
-.order-no-title {
-  font-size: var(--font-md);
-  color: var(--primary);
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  white-space: nowrap;
-  font-variant-numeric: tabular-nums;
-}
-
-.order-total-header {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 3px;
-  text-align: right;
-}
-
-.order-total-label {
-  font-size: var(--font-xs);
-  color: var(--text-secondary);
-  font-weight: var(--font-weight-medium);
-  white-space: nowrap;
-}
-
-.order-total-amount {
-  font-size: var(--font-xl);
-  letter-spacing: -0.02em;
-  line-height: 1.1;
-  font-variant-numeric: tabular-nums;
-}
-
-.order-meta-row {
-  line-height: 1.5;
-}
-
-.order-items-table-wrapper {
-  border: 1px solid var(--border-color);
-  border-radius: var(--radius-md);
-  overflow: hidden;
-  background: var(--card-bg);
-}
-
-.order-card-footer {
-  border-top: 1px dashed var(--border-color);
-  padding-top: var(--space-sm);
-}
-
-@media (max-width: 768px) {
-  .order-card-header {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: var(--space-sm);
-  }
-
-  .order-total-header {
-    width: 100%;
-    display: flex;
-    flex-direction: row;
-    justify-content: space-between;
-    align-items: center;
-    gap: var(--space-md);
-    padding-top: var(--space-xs);
-    border-top: 1px dashed var(--border-color);
-  }
-
-  .order-card-footer {
-    flex-direction: column;
-    align-items: stretch;
-  }
-
-  .order-footer-actions .btn { width: 100%; justify-content: center; }
 }
 
 @media (min-width: 769px) {

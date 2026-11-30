@@ -18,9 +18,7 @@
       <div
         class="picker-trigger-btn"
         :class="{ active: isOpen, 'w-full': fullWidth }"
-        :style="fullWidth
-          ? 'width: 100%; height: 40px; padding: 0 var(--space-md); justify-content: space-between; gap: 6px; font-size: var(--font-sm); white-space: nowrap;'
-          : 'min-width: 170px; height: 38px; padding: 0 var(--space-md); justify-content: space-between; gap: var(--space-xs); font-size: var(--font-sm);'"
+        :style="fullWidth ? 'width: 100%; justify-content: space-between;' : 'min-width: 170px; justify-content: space-between;'"
         @click="toggleOpen"
       >
         <span class="flex align-center gap-xs" style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">
@@ -39,11 +37,11 @@
           : 'top: calc(100% + 4px); width: 280px !important; max-width: calc(100vw - 32px) !important; max-height: none !important; overflow: visible !important; padding: var(--space-sm); display: flex; flex-direction: column; gap: var(--space-xs); z-index: 1000;'"
       >
         <div style="display: flex; justify-content: space-between; align-items: center; padding-bottom: var(--space-xs); border-bottom: 1px solid var(--border-color);">
-          <button type="button" class="picker-nav-btn" style="height: 32px !important; width: 32px !important; min-width: 32px !important;" @click.stop="adjustViewMonth(-1)">
+          <button type="button" class="btn btn-secondary btn-sm" @click.stop="adjustViewMonth(-1)">
             <i class="fa-solid fa-chevron-left"></i>
           </button>
           <span class="font-bold" style="font-size: var(--font-sm);">{{ viewMonthName }} {{ viewYear + 543 }}</span>
-          <button type="button" class="picker-nav-btn" style="height: 32px !important; width: 32px !important; min-width: 32px !important;" @click.stop="adjustViewMonth(1)">
+          <button type="button" class="btn btn-secondary btn-sm" @click.stop="adjustViewMonth(1)">
             <i class="fa-solid fa-chevron-right"></i>
           </button>
         </div>
@@ -72,11 +70,11 @@
         style="top: calc(100% + 4px); width: 280px !important; max-width: calc(100vw - 32px) !important; max-height: none !important; overflow: visible !important; padding: var(--space-sm); display: flex; flex-direction: column; gap: var(--space-sm); z-index: 1000;"
       >
         <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border-color); padding-bottom: var(--space-xs);">
-          <button type="button" class="picker-nav-btn" style="height: 32px !important; width: 32px !important; min-width: 32px !important;" @click.stop="viewYear -= 1">
+          <button type="button" class="btn btn-secondary btn-sm" @click.stop="viewYear -= 1">
             <i class="fa-solid fa-chevron-left"></i>
           </button>
           <span class="font-bold">ปี พ.ศ. {{ viewYear + 543 }}</span>
-          <button type="button" class="picker-nav-btn" style="height: 32px !important; width: 32px !important; min-width: 32px !important;" @click.stop="viewYear += 1">
+          <button type="button" class="btn btn-secondary btn-sm" @click.stop="viewYear += 1">
             <i class="fa-solid fa-chevron-right"></i>
           </button>
         </div>
@@ -86,7 +84,7 @@
             :key="idx"
             type="button"
             class="btn btn-secondary btn-sm"
-            :class="{ 'btn-primary active': isMonthSelected(idx + 1) }"
+            :class="{ active: isMonthSelected(idx + 1) }"
             @click="selectMonth(idx + 1)"
           >
             {{ mName }}

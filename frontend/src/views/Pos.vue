@@ -176,16 +176,33 @@
                 <span style="position: absolute; right: 10px; font-size: var(--font-sm); color: var(--text-muted); pointer-events: none;">฿</span>
               </div>
 
-              <!-- Promo button below -->
+              <!-- Promo buttons below -->
               <button 
-                class="btn btn-secondary btn-sm"
-                :class="{ 'active': activeDiscountType === 'bun_promo' }"
-                @click="applyBunPromoDiscount"
-                :disabled="!canApplyBunPromo"
-                title="โปรซาลาเปา 3 ลูก ลด 10 บาท"
-                style="width: 100%; justify-content: center;"
+                v-if="bun20PromoDiscount > 0"
+                class="btn btn-secondary w-full tabular-nums"
+                :class="{ 'active': activeDiscountType === 'bun_promo_20' }"
+                @click="applyBunPromo20Discount"
+                title="โปรซาลาเปา 20 บาท ซื้อทุก 3 ลูก ลด 10 บาท"
               >
-                🎁 โปรเปา 3 ลูก (-10฿)
+                🎁 โปรเปา 20฿ (3 ลูก -10฿: -{{ bun20PromoDiscount }}฿)
+              </button>
+              <button 
+                v-if="bun30PromoDiscount > 0"
+                class="btn btn-secondary w-full tabular-nums"
+                :class="{ 'active': activeDiscountType === 'bun_promo_30' }"
+                @click="applyBunPromo30Discount"
+                title="โปรซาลาเปาไข่เค็ม 30 บาท ซื้อทุก 2 ลูก ลด 10 บาท"
+              >
+                🎁 โปรเปา 30฿ (2 ลูก -10฿: -{{ bun30PromoDiscount }}฿)
+              </button>
+              <button 
+                v-if="bunAllPromoDiscount > 0"
+                class="btn btn-secondary w-full tabular-nums"
+                :class="{ 'active': activeDiscountType === 'bun_promo_all' }"
+                @click="applyBunPromoAllDiscount"
+                title="รวมโปรเปา 20฿ (ทุก 3 ลูก -10฿) และโปรเปา 30฿ (ทุก 2 ลูก -10฿)"
+              >
+                🎁 โปรทั้งหมด (-{{ bunAllPromoDiscount }}฿)
               </button></div>
           </div>
           <div class="summary-row total-row font-bold mt-sm">
@@ -272,15 +289,30 @@
               <span style="position: absolute; right: 10px; font-size: var(--font-sm); color: var(--text-muted); pointer-events: none;">฿</span>
             </div>
 
-            <!-- Promo button below -->
+            <!-- Promo buttons below -->
             <button 
-              class="btn btn-secondary btn-sm"
-              :class="{ 'active': activeDiscountType === 'bun_promo' }"
-              @click="applyBunPromoDiscount"
-              :disabled="!canApplyBunPromo"
-              style="width: 100%; justify-content: center; height: 34px;"
+              v-if="bun20PromoDiscount > 0"
+              class="btn btn-secondary w-full tabular-nums"
+              :class="{ 'active': activeDiscountType === 'bun_promo_20' }"
+              @click="applyBunPromo20Discount"
             >
-              🎁 โปรเปา 3 ลูก (-10฿)
+              🎁 โปรเปา 20฿ (3 ลูก -10฿: -{{ bun20PromoDiscount }}฿)
+            </button>
+            <button 
+              v-if="bun30PromoDiscount > 0"
+              class="btn btn-secondary w-full tabular-nums"
+              :class="{ 'active': activeDiscountType === 'bun_promo_30' }"
+              @click="applyBunPromo30Discount"
+            >
+              🎁 โปรเปา 30฿ (2 ลูก -10฿: -{{ bun30PromoDiscount }}฿)
+            </button>
+            <button 
+              v-if="bunAllPromoDiscount > 0"
+              class="btn btn-secondary w-full tabular-nums"
+              :class="{ 'active': activeDiscountType === 'bun_promo_all' }"
+              @click="applyBunPromoAllDiscount"
+            >
+              🎁 โปรทั้งหมด (-{{ bunAllPromoDiscount }}฿)
             </button></div>
         </div>
       </div>
@@ -651,22 +683,64 @@ const netCartTotal = computed(() => {
   return Math.max(0, cartTotal.value - discountAmount.value);
 });
 
-const canApplyBunPromo = computed(() => {
-  let bunCount = 0;
+const bun20PromoDiscount = computed(() => {
+  let count = 0;
   cart.value.forEach(cartItem => {
     const name = cartItem.item.name || '';
-    if (name.includes('เปา') || name.includes('หมั่นโถ')) {
-      bunCount += cartItem.quantity;
+    if ((name.includes('เปา') || name.includes('หมั่นโถ')) && Number(cartItem.item.price) === 20) {
+      count += cartItem.quantity;
     }
   });
-  return bunCount >= 3;
+  return Math.floor(count / 3) * 10;
 });
 
-const applyBunPromoDiscount = () => {
-  discountAmount.value = 10;
+const bun30PromoDiscount = computed(() => {
+  let count = 0;
+  cart.value.forEach(cartItem => {
+    const name = cartItem.item.name || '';
+    if ((name.includes('เปา') || name.includes('หมั่นโถ')) && name.includes('ไข่เค็ม') && Number(cartItem.item.price) === 30) {
+      count += cartItem.quantity;
+    }
+  });
+  return Math.floor(count / 2) * 10;
+});
+
+const bunAllPromoDiscount = computed(() => {
+  return (bun20PromoDiscount.value > 0 && bun30PromoDiscount.value > 0)
+    ? bun20PromoDiscount.value + bun30PromoDiscount.value
+    : 0;
+});
+
+const applyBunPromo20Discount = () => {
+  discountAmount.value = bun20PromoDiscount.value;
   discountInputVal.value = '';
-  activeDiscountType.value = 'bun_promo';
+  activeDiscountType.value = 'bun_promo_20';
 };
+
+const applyBunPromo30Discount = () => {
+  discountAmount.value = bun30PromoDiscount.value;
+  discountInputVal.value = '';
+  activeDiscountType.value = 'bun_promo_30';
+};
+
+const applyBunPromoAllDiscount = () => {
+  discountAmount.value = bunAllPromoDiscount.value;
+  discountInputVal.value = '';
+  activeDiscountType.value = 'bun_promo_all';
+};
+
+watch([bun20PromoDiscount, bun30PromoDiscount, bunAllPromoDiscount], ([d20, d30, dAll]) => {
+  if (activeDiscountType.value === 'bun_promo_20') {
+    if (d20 > 0) discountAmount.value = d20;
+    else clearDiscount();
+  } else if (activeDiscountType.value === 'bun_promo_30') {
+    if (d30 > 0) discountAmount.value = d30;
+    else clearDiscount();
+  } else if (activeDiscountType.value === 'bun_promo_all') {
+    if (dAll > 0) discountAmount.value = dAll;
+    else clearDiscount();
+  }
+});
 
 const onDiscountInput = () => {
   if (discountInputVal.value === '' || discountInputVal.value === null || discountInputVal.value === undefined) {
@@ -1442,96 +1516,6 @@ onUnmounted(() => {
   .pos-item-name {
     font-size: var(--font-md) !important;
   }
-}
-
-/* --- Toggle Switch Styles --- */
-.switch-toggle {
-  position: relative;
-  display: inline-block;
-  width: 44px;
-  height: 24px;
-}
-
-.switch-toggle input {
-  opacity: 0;
-  width: 0;
-  height: 0;
-}
-
-.slider-toggle {
-  position: absolute;
-  cursor: pointer;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background-color: var(--border-color);
-  transition: .3s;
-  border-radius: 24px;
-}
-
-.slider-toggle:before {
-  position: absolute;
-  content: "";
-  height: 18px;
-  width: 18px;
-  left: 3px;
-  bottom: 3px;
-  background-color: white;
-  transition: .3s;
-  border-radius: 50%;
-  box-shadow: 0 1px 3px rgba(0,0,0,0.2);
-}
-
-input:checked + .slider-toggle {
-  background-color: var(--accent);
-}
-
-input:checked + .slider-toggle:before {
-  transform: translateX(20px);
-}
-
-/* --- Pill Button Styles --- */
-.pill-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  padding: 6px 12px;
-  background: var(--bg-primary);
-  border: 1px solid var(--border-color);
-  border-radius: var(--radius-full);
-  font-size: var(--font-xs);
-  font-weight: 500;
-  color: var(--text-secondary);
-  cursor: pointer;
-  transition: all 0.2s ease;
-  user-select: none;
-}
-
-.pill-btn:hover {
-  border-color: var(--accent);
-  background: rgba(255, 149, 0, 0.05);
-}
-
-.pill-btn.active {
-  background: linear-gradient(135deg, #ff9500, #ff5e00);
-  border-color: transparent;
-  color: white;
-  box-shadow: 0 2px 8px rgba(255, 94, 0, 0.3);
-}
-
-.pill-btn.out-of-stock {
-  opacity: 0.4;
-  cursor: not-allowed;
-  pointer-events: none;
-}
-
-.pill-btn .stock-badge {
-  font-size: var(--font-xs);
-  opacity: 0.75;
-}
-.pill-btn.active .stock-badge {
-  opacity: 0.9;
 }
 
 /* --- Bun Direct Cooking Button Styles --- */
