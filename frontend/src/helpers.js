@@ -232,7 +232,7 @@ export function isItemLowStock(item, qty, defaultThreshold = 5) {
 export function getSteamedCounterpartName(name) {
   if (!name) return '';
   if (name.startsWith('เปาทอด') || name.startsWith('เปาปิ้ง')) {
-    if (name.includes('หมูไข่เค็ม') || name.includes('หมูสับไขเค็ม') || name.includes('หมูสับ ไข่เค็ม') || name.includes('ไข่เค็ม') || name.includes('ไขเค็ม')) {
+    if (name.includes('ไข่เค็ม')) {
       return 'ซาลาเปาไส้หมูสับ ไข่เค็ม';
     }
     if (name.includes('หมู')) return 'ซาลาเปาไส้หมูสับ';

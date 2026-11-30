@@ -746,9 +746,8 @@
               </p>
             </div>
             <button 
-              class="btn btn-primary w-full" 
+              class="btn btn-secondary w-full" 
               @click="downloadExcelSummary"
-              style="background: var(--success, #2a9d8f); border-color: var(--success, #2a9d8f); font-weight: bold; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; gap: 8px;"
             >
               <i class="fa-solid fa-file-excel"></i> ดาวน์โหลดรายงาน Excel
             </button>
@@ -769,9 +768,8 @@
               </p>
             </div>
             <button 
-              class="btn btn-primary w-full" 
+              class="btn btn-secondary w-full" 
               @click="openPurgeModal"
-              style="background: var(--danger, #c0392b); border-color: var(--danger, #c0392b); font-weight: bold; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; gap: 8px;"
             >
               <i class="fa-solid fa-trash-can-arrow-up"></i> ดาวน์โหลด & ล้างข้อมูลเก่า
             </button>
@@ -785,10 +783,10 @@
         <div>
           <div class="text-xs font-bold text-secondary mb-sm">สำรองข้อมูลทั้งระบบ:</div>
           <div class="flex gap-md backup-btns-container">
-            <button class="btn btn-secondary flex-1" @click="downloadJSONBackup" style="min-height: 42px; display: inline-flex; align-items: center; justify-content: center; gap: 8px;">
+            <button class="btn btn-secondary flex-1" @click="downloadJSONBackup">
               <i class="fa-solid fa-database"></i> สำรองข้อมูล (.json)
             </button>
-            <button class="btn btn-secondary flex-1" @click="downloadSQLiteDB" style="min-height: 42px; display: inline-flex; align-items: center; justify-content: center; gap: 8px;">
+            <button class="btn btn-secondary flex-1" @click="downloadSQLiteDB">
               <i class="fa-solid fa-download"></i> ดาวน์โหลดฐานข้อมูล (.db)
             </button>
           </div>
@@ -934,11 +932,11 @@
         </div>
 
         <!-- Action Buttons (USB Mode Only) -->
-        <div v-if="printerConfig.connectionType === 'usb'" class="flex gap-md mb-xl printer-btn-container" style="display: flex; gap: var(--space-md); margin-bottom: var(--space-xl);">
-          <button class="btn btn-primary" @click="handleConnectPrinter" style="display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 40px;">
+        <div v-if="printerConfig.connectionType === 'usb'" class="flex gap-md mb-xl printer-btn-container">
+          <button class="btn btn-primary" @click="handleConnectPrinter">
             <i class="fa-solid fa-plug"></i> เชื่อมต่อเครื่องพิมพ์ใหม่
           </button>
-          <button class="btn btn-secondary" v-if="printerConnected" @click="handleDisconnectPrinter" style="border-color: var(--danger); color: var(--danger); display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 40px;">
+          <button class="btn btn-outline-danger" v-if="printerConnected" @click="handleDisconnectPrinter">
             <i class="fa-solid fa-power-off"></i> ตัดการเชื่อมต่อ
           </button>
         </div>
@@ -952,9 +950,9 @@
               <strong style="font-size: var(--font-sm); color: var(--text-primary); display: block; font-weight: var(--font-weight-semibold);">เปิดลิ้นชักอัตโนมัติ</strong>
               <span style="font-size: var(--font-xs); color: var(--text-secondary); display: block; margin-top: 4px; line-height: 1.4;">เปิดลิ้นชักทันทีเมื่อชำระเงินสำเร็จ</span>
             </div>
-            <label class="switch">
+            <label class="toggle-switch">
               <input type="checkbox" v-model="printerConfig.autoKick" @change="saveLocalPrinterConfig" />
-              <span class="slider"></span>
+              <span class="toggle-slider"></span>
             </label>
           </div>
 
@@ -963,9 +961,9 @@
               <strong style="font-size: var(--font-sm); color: var(--text-primary); display: block; font-weight: var(--font-weight-semibold);">พิมพ์ใบเสร็จอัตโนมัติ</strong>
               <span style="font-size: var(--font-xs); color: var(--text-secondary); display: block; margin-top: 4px; line-height: 1.4;">พิมพ์ทันทีเมื่อทำรายการสำเร็จ</span>
             </div>
-            <label class="switch">
+            <label class="toggle-switch">
               <input type="checkbox" v-model="printerConfig.autoPrint" @change="saveLocalPrinterConfig" />
-              <span class="slider"></span>
+              <span class="toggle-slider"></span>
             </label>
           </div>
 
@@ -1003,13 +1001,13 @@
         <div class="divider mb-lg" style="height:1px; background:var(--border-color);"></div>
 
         <!-- Testing Buttons -->
-        <div class="flex gap-md printer-btn-container" style="display: flex; gap: var(--space-md); flex-wrap: wrap;">
-          <button class="btn btn-secondary" :disabled="isTestingPrint" @click="handleTestPrint" style="display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 40px;">
+        <div class="flex gap-md flex-wrap printer-btn-container">
+          <button class="btn btn-secondary" :disabled="isTestingPrint" @click="handleTestPrint">
             <i v-if="isTestingPrint" class="fa-solid fa-spinner fa-spin"></i>
             <i v-else class="fa-solid fa-file-invoice"></i>
             {{ isTestingPrint ? 'กำลังทดสอบ...' : 'ทดสอบพิมพ์ใบเสร็จ' }}
           </button>
-          <button class="btn btn-secondary" :disabled="isTestingKick" @click="handleTestKick" style="display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 40px;">
+          <button class="btn btn-secondary" :disabled="isTestingKick" @click="handleTestKick">
             <i v-if="isTestingKick" class="fa-solid fa-spinner fa-spin"></i>
             <i v-else class="fa-solid fa-key"></i>
             {{ isTestingKick ? 'กำลังทดสอบ...' : 'ทดสอบเปิดลิ้นชัก' }}
@@ -1080,11 +1078,10 @@
               class="btn btn-primary flex-1" 
               :disabled="isPurging || (purgeConfirmInput !== 'ยืนยันลบข้อมูล' && purgeConfirmInput !== 'CONFIRM')"
               @click="handleExecutePurgeCloud"
-              style="background: var(--danger, #c0392b); border-color: var(--danger, #c0392b);"
             >
-              <i v-if="isPurging" class="fa-solid fa-spinner fa-spin mr-xs"></i>
-              <i v-else class="fa-solid fa-trash-can-arrow-up mr-xs"></i>
-              {{ isPurging ? 'กำลังดำเนินการ...' : 'ยืนยันดาวน์โหลด & ลบข้อมูล' }}
+              <i v-if="isPurging" class="fa-solid fa-spinner fa-spin"></i>
+              <i v-else class="fa-solid fa-trash-can-arrow-up"></i>
+              {{ isPurging ? 'กำลังดำเนินการ...' : 'ยืนยันลบข้อมูล' }}
             </button>
           </div>
         </div>
@@ -1973,36 +1970,13 @@ onUnmounted(() => {
     flex-direction: column;
     gap: var(--space-sm);
   }
-  .staff-header-card {
-    flex-direction: column !important;
-    align-items: center !important;
-    justify-content: center !important;
-    text-align: center !important;
-  }
   .backup-btns-container {
     flex-direction: column !important;
     gap: var(--space-sm) !important;
   }
-  .backup-btns-container .btn,
   .backup-btns-container .btn {
     width: 100% !important;
     flex: none !important;
-    height: 48px !important;
-    font-size: var(--font-base) !important;
-    border-radius: var(--radius-md) !important;
-  }
-  .archive-inputs-container {
-    flex-direction: column !important;
-    gap: var(--space-sm) !important;
-  }
-  .archive-inputs-container .form-input,
-  .archive-inputs-container .btn {
-    width: 100% !important;
-    flex: none !important;
-  }
-  .modifier-pill {
-    font-size: var(--font-xs) !important;
-    padding: 2px 8px !important;
   }
   .printer-btn-container {
     flex-direction: column !important;
@@ -2015,19 +1989,6 @@ onUnmounted(() => {
   }
 }
 
-.modifier-pill {
-  display: inline-flex;
-  align-items: center;
-  padding: 4px 10px;
-  background: var(--bg-primary);
-  border: 1px solid var(--border-color);
-  border-radius: var(--radius-full);
-  font-size: var(--font-base);
-  color: var(--text-primary);
-  font-weight: var(--font-weight-semibold);
-  box-shadow: var(--shadow-sm);
-  white-space: nowrap;
-}
 .settings-branch-header {
   background: var(--bg-secondary);
   padding: var(--space-md);
@@ -2046,54 +2007,6 @@ onUnmounted(() => {
   background-position: right 12px center;
   display: flex;
   align-items: center;
-}
-
-/* --- Toggle Switch Styling --- */
-.switch {
-  position: relative;
-  display: inline-block;
-  width: 48px;
-  height: 26px;
-  flex-shrink: 0;
-}
-
-.switch input {
-  opacity: 0;
-  width: 0;
-  height: 0;
-}
-
-.slider {
-  position: absolute;
-  cursor: pointer;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background-color: rgba(139, 3, 19, 0.15); /* Light primary theme tint */
-  transition: .3s;
-  border-radius: 26px;
-}
-
-.slider:before {
-  position: absolute;
-  content: "";
-  height: 20px;
-  width: 20px;
-  left: 3px;
-  bottom: 3px;
-  background-color: white;
-  transition: .3s;
-  border-radius: 50%;
-  box-shadow: 0 2px 4px rgba(0,0,0,0.15);
-}
-
-input:checked + .slider {
-  background-color: var(--success);
-}
-
-input:checked + .slider:before {
-  transform: translateX(22px);
 }
 
 /* --- Connection Option Cards --- */
@@ -2259,10 +2172,6 @@ input:checked + .slider:before {
 .diner-module-card.is-active {
   border: 2px solid var(--primary);
   background: #ffffff;
-}
-.diner-module-card .btn-primary {
-  min-width: 192px;
-  justify-content: center;
 }
 .diner-icon-badge {
   width: 44px;

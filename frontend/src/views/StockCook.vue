@@ -14,12 +14,12 @@
     >
       <template #search-extra>
         <button 
-          class="btn btn-raw-toggle"
-          :class="{ 'btn-primary': onlyWithRawStock, 'btn-secondary': !onlyWithRawStock }"
+          class="btn btn-secondary btn-raw-toggle"
+          :class="{ active: onlyWithRawStock }"
           @click="onlyWithRawStock = !onlyWithRawStock"
           title="สลับการแสดงผลเฉพาะสินค้าที่มีวัตถุดิบพร้อมปรุง"
         >
-          <i :class="onlyWithRawStock ? 'fa-solid fa-check-circle' : 'fa-regular fa-circle'" style="margin-right: 6px;"></i>
+          <i :class="onlyWithRawStock ? 'fa-solid fa-check-circle' : 'fa-regular fa-circle'"></i>
           <span>เฉพาะที่มีของสด ({{ itemsWithRawCount }})</span>
         </button>
       </template>
@@ -421,11 +421,11 @@ const findSteamedCounterpart = (name) => {
     const exact = items.find(i => i.name === target);
     if (exact) return exact;
   }
-  if (name.includes('ไข่เค็ม') || name.includes('ไขเค็ม')) {
-    return items.find(i => (i.name.includes('ไข่เค็ม') || i.name.includes('ไขเค็ม')) && !i.name.includes('ทอด') && !i.name.includes('ปิ้ง')) || null;
+  if (name.includes('ไข่เค็ม')) {
+    return items.find(i => i.name.includes('ไข่เค็ม') && !i.name.includes('ทอด') && !i.name.includes('ปิ้ง')) || null;
   }
   if (name.includes('หมู')) {
-    return items.find(i => i.name.includes('หมู') && !i.name.includes('ไข่เค็ม') && !i.name.includes('ไขเค็ม') && !i.name.includes('ทอด') && !i.name.includes('ปิ้ง')) || null;
+    return items.find(i => i.name.includes('หมู') && !i.name.includes('ไข่เค็ม') && !i.name.includes('ทอด') && !i.name.includes('ปิ้ง')) || null;
   }
   if (name.includes('ถั่วดำ')) {
     return items.find(i => i.name.includes('ถั่วดำ') && !i.name.includes('ทอด') && !i.name.includes('ปิ้ง')) || null;
@@ -837,23 +837,6 @@ onMounted(() => {
   background: #ffffff !important;
   color: var(--text-primary);
 }
-
-/* Stable Filter Toggle (No resizing or layout shifts) */
-.btn-raw-toggle {
-  font-size: var(--font-sm);
-  white-space: nowrap;
-  padding: 8px 16px;
-  height: 40px;
-  border-radius: var(--radius-md) !important;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  transition: all var(--transition-fast);
-  cursor: pointer;
-  min-width: 200px;
-}
-
-
 
 /* Grid of Cook Items */
 .cook-items-grid {

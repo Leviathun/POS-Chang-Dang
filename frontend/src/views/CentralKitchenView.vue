@@ -103,7 +103,7 @@
         <p class="empty-state-desc">
           {{ searchQuery ? 'ไม่พบสินค้าที่ตรงกับคำค้นหา ลองเปลี่ยนคำค้นหรือเลือกหมวดหมู่อื่น' : 'เริ่มต้นลงทะเบียนวัตถุดิบ บรรจุภัณฑ์ หรืออุปกรณ์ เพื่อให้สาขาต่างๆ สามารถเบิกไปใช้งานได้' }}
         </p>
-        <button v-if="!searchQuery" class="btn btn-primary mt-lg" @click="openCreateItemModal" style="height: 44px; display: inline-flex; align-items: center; gap: 8px;">
+        <button v-if="!searchQuery" class="btn btn-primary mt-lg" @click="openCreateItemModal">
           <i class="fa-solid fa-plus"></i> เพิ่มของชิ้นแรกเข้าคลัง
         </button>
       </div>
@@ -194,24 +194,24 @@
           <!-- 5. ปุ่มแอ็กชัน (อ้างอิงความกว้างเต็มเท่ารูปภาพ ซ้าย-ขวาเต็ม ไม่โดนบีบ) -->
           <div class="card-footer-actions">
             <!-- ปุ่มเติมสต็อกด่วน เต็มความกว้างซ้าย-ขวา -->
-            <button class="btn-action btn-action-primary w-full" @click="openQuickRestockModal(item)">
+            <button class="btn btn-primary w-full" @click="openQuickRestockModal(item)">
               <i class="fa-solid fa-plus-circle"></i> เติมสต็อกด่วน
             </button>
             
             <!-- ปุ่มปรับปรุงสต็อก ยาวสีแดง คล้ายเติมสต็อกด่วน เอาไว้ใต้ เติมสต็อกด่วน -->
-            <button class="btn-action btn-action-primary w-full" @click="openAdjustStockModal(item)">
+            <button class="btn btn-primary w-full" @click="openAdjustStockModal(item)">
               <i class="fa-solid fa-sliders"></i> ปรับปรุงสต็อก
             </button>
             
             <!-- ปุ่มแก้ไข, ของเสีย, และลบสินค้า ขยายซ้าย-ขวาเต็ม -->
             <div class="card-sub-actions flex gap-xs w-full">
-              <button class="btn-action btn-action-edit flex-1" @click="openEditItemModal(item)" title="แก้ไขข้อมูลสินค้า">
+              <button class="btn btn-secondary flex-1" @click="openEditItemModal(item)" title="แก้ไขข้อมูลสินค้า">
                 <i class="fa-solid fa-pen"></i> แก้ไข
               </button>
-              <button class="btn-action btn-action-delete flex-1" @click="openWasteModal(item)" title="ตัดของเสีย/หมดอายุ">
+              <button class="btn btn-outline-danger flex-1" @click="openWasteModal(item)" title="ตัดของเสีย/หมดอายุ">
                 <i class="fa-solid fa-dumpster"></i> ของเสีย
               </button>
-              <button class="btn-action btn-action-delete" style="flex: 0 0 36px; padding: 0;" @click="confirmDeleteItem(item)" title="ลบสินค้าออกจากแคตตาล็อก">
+              <button class="btn btn-outline-danger" style="flex: 0 0 44px; padding: 0;" @click="confirmDeleteItem(item)" title="ลบสินค้าออกจากแคตตาล็อก">
                 <i class="fa-solid fa-trash-can"></i>
               </button>
             </div>
@@ -568,11 +568,11 @@
               </button>
               <button 
                 v-if="order.status === 'received'" 
-                class="btn btn-outline-danger btn-sm"
+                class="btn btn-outline-danger"
                 @click="cancelTransferOrder(order)"
                 title="ยกเลิกใบเบิกนี้และดึงสต็อกกลับคืน"
               >
-                <i class="fa-solid fa-ban mr-1"></i> ยกเลิกใบเบิกและคืนค่าทั้งหมด
+                <i class="fa-solid fa-ban"></i> ยกเลิกใบเบิก & คืนสต็อก
               </button>
             </div>
           </div>
@@ -1565,9 +1565,8 @@
                   type="button"
                   class="btn btn-primary font-bold"
                   @click="openReimburseModalForBranch(branch)"
-                  style="white-space: nowrap; padding: 9px 18px; border-radius: var(--radius-md);"
                 >
-                  <i class="fa-solid fa-money-bill-transfer mr-1"></i>
+                  <i class="fa-solid fa-money-bill-transfer"></i>
                   <span>เคลียร์รับเงินคืน ฿{{ formatNumber(branch.total_pending_amount) }}</span>
                 </button>
               </div>
@@ -1693,7 +1692,7 @@
       <div v-else-if="settlementError" class="card text-center p-3xl text-danger mb-lg">
         <i class="fa-solid fa-triangle-exclamation mb-sm" style="font-size: 2rem;"></i>
         <p class="font-bold text-sm mb-xs">{{ settlementError }}</p>
-        <button class="btn btn-sm btn-secondary" @click="loadPartnerData">ลองใหม่อีกครั้ง</button>
+        <button class="btn btn-secondary" @click="loadPartnerData">ลองใหม่อีกครั้ง</button>
       </div>
 
       <!-- Content when Settlement Data is loaded -->
@@ -1915,8 +1914,8 @@
                   <i class="fa-solid fa-users-gear text-primary"></i>
                   <span>สัดส่วนหุ้นส่วนของสาขานี้</span>
                 </h4>
-                <button class="btn btn-sm btn-secondary" @click="addPartnerRow">
-                  <i class="fa-solid fa-plus mr-1"></i> เพิ่มหุ้นส่วน
+                <button class="btn btn-secondary" @click="addPartnerRow">
+                  <i class="fa-solid fa-plus"></i> เพิ่มหุ้นส่วน
                 </button>
               </div>
 
@@ -2056,10 +2055,9 @@
 
               <button 
                 class="btn btn-primary font-bold"
-                style="padding: 8px 18px; border-radius: var(--radius-md);"
                 @click="openPayoutModal()"
               >
-                <i class="fa-solid fa-paper-plane mr-1"></i> จ่ายปันผล
+                <i class="fa-solid fa-paper-plane"></i> จ่ายปันผล
               </button>
             </div>
 
@@ -2220,7 +2218,6 @@
                 class="btn btn-primary" 
                 :disabled="!catForm.name || isSavingCat" 
                 @click="handleSaveCategory"
-                style="flex: 1;"
               >
                 <i v-if="isSavingCat" class="fa-solid fa-spinner fa-spin"></i>
                 <i v-else class="fa-solid fa-floppy-disk"></i>
@@ -2518,20 +2515,20 @@
               <div class="grid grid-2 gap-sm">
                 <button 
                   type="button" 
-                  class="btn-stock-choice"
+                  class="btn btn-secondary w-full"
                   :class="{ 'active': itemForm.target_stock_type === 'raw' }"
                   @click="itemForm.target_stock_type = 'raw'"
                 >
-                  <span class="btn-stock-choice-title">🥩 ประเภทสด</span>
+                  <span>🥩 ประเภทสด</span>
                 </button>
 
                 <button 
                   type="button" 
-                  class="btn-stock-choice"
+                  class="btn btn-secondary w-full"
                   :class="{ 'active': itemForm.target_stock_type === 'ready' }"
                   @click="itemForm.target_stock_type = 'ready'"
                 >
-                  <span class="btn-stock-choice-title">🍗 พร้อมทาน</span>
+                  <span>🍗 พร้อมทาน</span>
                 </button>
               </div>
 
@@ -4733,57 +4730,6 @@ onUnmounted(() => {
   user-select: none;
 }
 
-.btn-stock-choice {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 2px;
-  min-height: 52px;
-  padding: 14px 16px;
-  border-radius: var(--radius-md);
-  border: 1.5px solid var(--border-color);
-  background: var(--card-bg, #ffffff);
-  cursor: pointer;
-  text-align: center;
-  transition: all var(--transition-fast, 0.15s ease);
-  outline: none;
-  box-sizing: border-box;
-  width: 100%;
-}
-
-.btn-stock-choice:hover:not(.active) {
-  border-color: var(--primary, #8b0313);
-  background: rgba(139, 3, 19, 0.03);
-}
-
-.btn-stock-choice.active {
-  background: var(--primary, #8b0313) !important;
-  color: #ffffff !important;
-  border-color: var(--primary, #8b0313) !important;
-  box-shadow: 0 3px 10px rgba(139, 3, 19, 0.3) !important;
-}
-
-.btn-stock-choice:active {
-  transform: scale(0.97);
-}
-
-.btn-stock-choice-title {
-  font-size: 13.5px;
-  font-weight: 700;
-  color: var(--text-color, #2d3748);
-  line-height: 1.2;
-}
-
-.btn-stock-choice.active .btn-stock-choice-title {
-  color: #ffffff !important;
-}
-
-
-.btn-stock-choice.active .btn-stock-choice-sub {
-  color: rgba(255, 255, 255, 0.9) !important;
-}
-
 .conversion-rate-box {
   padding: 14px 16px;
   background: rgba(139, 3, 19, 0.035);
@@ -4853,16 +4799,6 @@ onUnmounted(() => {
 @media (max-width: 768px) {
   .desktop-only {
     display: none !important;
-  }
-  .btn-stock-choice {
-    min-height: 48px !important;
-    padding: 12px 10px !important;
-  }
-  .btn-stock-choice-title {
-    font-size: var(--font-sm) !important;
-  }
-  .btn-stock-choice-sub {
-    font-size: var(--font-xxs) !important;
   }
 }
 
@@ -5035,20 +4971,6 @@ onUnmounted(() => {
   margin-top: auto;
 }
 
-.card-footer-actions > .btn-action {
-  height: 42px !important;
-  width: 100% !important;
-  font-size: var(--font-sm) !important;
-  border-radius: var(--radius-md) !important;
-  display: flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  gap: 8px !important;
-  min-width: unset !important;
-  box-sizing: border-box !important;
-}
-
-
 /* Modal Stock Adjustment Finance Card */
 .modal-finance-adjust-card {
   padding: 14px 18px !important;
@@ -5113,32 +5035,10 @@ onUnmounted(() => {
   width: 100%;
 }
 
-.card-sub-actions .btn-action {
-  height: 36px !important;
-  flex: 1 !important;
-  font-size: var(--font-xs) !important;
-  border-radius: var(--radius-md) !important;
-  display: flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  gap: 6px !important;
-  min-width: unset !important;
-  box-sizing: border-box !important;
-}
-
-.table-btn-action {
-  height: 36px !important;
-  min-width: unset !important;
-  padding: 0 var(--space-md) !important;
-  font-size: var(--font-xs) !important;
-  border-radius: var(--radius-sm) !important;
-  gap: 6px !important;
-}
-
-.table-btn-icon {
-  width: 36px !important;
-  min-width: 36px !important;
-  padding: 0 !important;
+.card-sub-actions .btn {
+  min-width: 0;
+  padding-left: var(--space-xs);
+  padding-right: var(--space-xs);
 }
 
 /* ============================================================ */
@@ -5207,133 +5107,6 @@ onUnmounted(() => {
   background: var(--card-bg);
   padding: 0 12px;
 }
-
-/* Order Cards */
-.order-card {
-  border: 1px solid var(--border-color);
-  background: #ffffff !important;
-  border-radius: var(--radius-lg);
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
-  transition: transform var(--transition-base), box-shadow var(--transition-base);
-}
-
-.order-card:hover {
-  box-shadow: var(--shadow-md);
-}
-
-.order-card-pending {
-  border-left: 5px solid var(--warning) !important;
-}
-
-.order-card-dispatched {
-  border-left: 5px solid var(--info) !important;
-}
-
-.order-card-received {
-  border-left: 5px solid var(--success) !important;
-}
-
-.order-card-header {
-  border-bottom: 1px solid var(--border-color);
-}
-
-.order-no-title {
-  font-size: var(--font-md);
-  color: var(--primary);
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  white-space: nowrap;
-}
-
-.order-total-header {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 3px;
-  text-align: right;
-}
-
-.order-total-label {
-  font-size: var(--font-xs);
-  color: var(--text-secondary);
-  font-weight: var(--font-weight-medium);
-  white-space: nowrap;
-}
-
-.order-total-amount {
-  font-size: var(--font-xl);
-  letter-spacing: -0.02em;
-  line-height: 1.1;
-}
-
-.order-meta-row {
-  line-height: 1.5;
-}
-
-/* Order Items Table */
-.desktop-only-orders-table {
-  display: block;
-}
-
-.mobile-only-orders-list {
-  display: none !important;
-}
-
-.order-items-table-wrapper {
-  border: 1px solid var(--border-color);
-  border-radius: var(--radius-md);
-  overflow: hidden;
-  background: var(--card-bg);
-}
-
-.order-items-table {
-  width: 100%;
-  border-collapse: collapse;
-}
-
-.order-items-table th {
-  background: var(--bg-secondary) !important;
-  font-size: 13px !important;
-  font-weight: 600 !important;
-  color: var(--text-secondary) !important;
-  padding: 14px 20px !important;
-  border-bottom: 1px solid var(--border-color) !important;
-  letter-spacing: 0.02em;
-}
-
-.order-items-table td {
-  padding: 16px 20px !important;
-  border-bottom: 1px solid var(--border-color-light) !important;
-  vertical-align: middle;
-}
-
-.order-items-table tbody tr:last-child td {
-  border-bottom: none !important;
-}
-
-.order-items-table tbody tr:hover td {
-  background: rgba(139, 3, 19, 0.02);
-}
-
-.order-qty-pill {
-  display: inline-block;
-  padding: 3px 12px;
-  border-radius: var(--radius-full);
-  background: rgba(139, 3, 19, 0.07);
-  color: var(--primary);
-  font-size: var(--font-xs);
-}
-
-.order-notes-box {
-  background: var(--bg-secondary);
-  border: 1px dashed var(--border-color);
-  border-radius: var(--radius-md);
-  padding: 8px 14px;
-}
-
-
-
 
 /* ============================================================ */
 /* HISTORY TAB STYLING                                          */
@@ -5555,74 +5328,6 @@ onUnmounted(() => {
 
 .mobile-only-ledger-list {
   display: none;
-}
-
-/* ────────────────────────────────────────────────────────── */
-/* UNIFIED EMPTY STATES (สำหรับทุกส่วน ทุกแท็บ)               */
-/* ────────────────────────────────────────────────────────── */
-.empty-state-box {
-  background: #ffffff;
-  border: 1px solid var(--border-color);
-  border-radius: var(--radius-lg);
-  padding: 48px 24px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.02);
-  width: 100%;
-}
-
-.empty-state-box.empty-state-seamless {
-  background: transparent !important;
-  border: none !important;
-  box-shadow: none !important;
-  padding: 44px 20px;
-}
-
-.empty-state-box.empty-state-compact {
-  background: transparent !important;
-  border: none !important;
-  box-shadow: none !important;
-  padding: 24px 16px;
-}
-
-.empty-state-icon {
-  width: 72px;
-  height: 72px;
-  border-radius: 50%;
-  background: rgba(139, 3, 19, 0.05);
-  color: var(--primary);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 2rem;
-  margin: 0 auto 16px auto;
-  flex-shrink: 0;
-}
-
-.empty-state-icon.empty-state-icon-sm {
-  width: 48px;
-  height: 48px;
-  font-size: var(--font-lg);
-  margin-bottom: 10px;
-}
-
-.empty-state-title {
-  font-size: var(--font-md);
-  font-weight: 700;
-  color: var(--text-primary);
-  margin-bottom: 6px;
-  line-height: 1.3;
-}
-
-.empty-state-desc {
-  font-size: var(--font-sm);
-  color: var(--text-secondary);
-  max-width: 440px;
-  margin: 0 auto;
-  line-height: 1.5;
 }
 
 /* ────────────────────────────────────────────────────────── */
@@ -6108,7 +5813,7 @@ onUnmounted(() => {
     margin-top: 8px !important;
   }
 
-  .card-footer-actions > .btn-action {
+  .card-footer-actions > .btn {
     height: 36px !important;
     font-size: var(--font-xs) !important;
     padding: 0 6px !important;
@@ -6139,7 +5844,7 @@ onUnmounted(() => {
     margin-top: 2px !important;
   }
 
-  .card-sub-actions .btn-action {
+  .card-sub-actions .btn {
     height: 32px !important;
     font-size: var(--font-xxs) !important;
     padding: 0 4px !important;
@@ -6185,30 +5890,6 @@ onUnmounted(() => {
     width: 100% !important;
     height: 38px !important;
   }
-
-  .order-card-header {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: var(--space-sm);
-  }
-
-  .order-total-header {
-    width: 100%;
-    display: flex;
-    flex-direction: row;
-    justify-content: space-between;
-    align-items: center;
-    gap: var(--space-md);
-    padding-top: var(--space-xs);
-    border-top: 1px dashed var(--border-color);
-  }
-
-  .order-card-footer {
-    flex-direction: column;
-    align-items: stretch;
-  }
-
-  .order-footer-actions .btn { width: 100%; justify-content: center; }
 
   /* History Tab Responsive */
   .history-toolbar {
@@ -6291,43 +5972,6 @@ onUnmounted(() => {
 }
 
 @media (max-width: 640px) {
-  /* Orders Tab Table vs Mobile Itemized Cards */
-  .desktop-only-orders-table {
-    display: none !important;
-  }
-
-  .mobile-only-orders-list {
-    display: flex !important;
-  }
-
-  .order-mobile-item-card {
-    background: #ffffff;
-    border: 1px solid var(--border-color);
-    border-radius: var(--radius-md);
-    padding: 10px 12px;
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
-    box-sizing: border-box;
-    width: 100%;
-  }
-
-  .order-mobile-item-name {
-    line-height: 1.35;
-    word-break: break-word;
-  }
-
-  .order-mobile-item-sub {
-    line-height: 1.3;
-    word-break: break-word;
-    margin-top: 3px !important;
-  }
-
-  /* เส้นประในรายการขอเบิก มีระยะห่างสบายตา ไม่ชิด */
-  .order-mobile-item-bottom {
-    border-top: 1px dashed rgba(139, 3, 19, 0.15) !important;
-    margin-top: 12px !important;
-    padding-top: 9px !important;
-  }
-
   /* Finance Ledger Table vs Mobile Cards */
   .desktop-only-ledger-table {
     display: none !important;
@@ -6784,153 +6428,6 @@ onUnmounted(() => {
 /* ────────────────────────────────────────────────────────── */
 .dispatch-section {
   width: 100%;
-}
-
-@media (max-width: 768px) {
-  /* Toolbar Card on mobile */
-  .dispatch-toolbar-card {
-    padding: var(--space-md) !important;
-  }
-
-  /* 2-column mobile item cards (Matching BranchRequisition) */
-  .grid-cards {
-    display: grid !important;
-    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-    gap: 8px !important;
-    width: 100% !important;
-    max-width: 100% !important;
-    box-sizing: border-box !important;
-  }
-
-  .item-card {
-    padding: 8px !important;
-    border-radius: var(--radius-lg) !important;
-    min-height: unset !important;
-    min-width: 0 !important;
-    max-width: 100% !important;
-    width: 100% !important;
-    box-sizing: border-box !important;
-    position: relative !important;
-    cursor: pointer;
-    display: flex !important;
-    flex-direction: column !important;
-    justify-content: space-between !important;
-    align-items: stretch !important;
-  }
-
-  .item-card:active {
-    transform: scale(0.97);
-  }
-
-  .item-card.in-cart {
-    background: var(--card-bg, #ffffff) !important;
-    border-color: var(--border-color) !important;
-    box-shadow: var(--shadow-sm) !important;
-  }
-
-  .card-top-badges {
-    display: flex !important;
-    justify-content: space-between !important;
-    align-items: center !important;
-    width: 100% !important;
-    gap: 4px !important;
-    margin-bottom: 6px !important;
-    box-sizing: border-box !important;
-  }
-
-  .card-badge-category {
-    font-size: var(--font-xxs) !important;
-    padding: 2px 6px !important;
-    max-width: calc(100% - 26px) !important;
-    white-space: nowrap !important;
-    overflow: hidden !important;
-    text-overflow: ellipsis !important;
-  }
-
-  .card-badge-status {
-    width: 20px !important;
-    height: 20px !important;
-    font-size: var(--font-xxs) !important;
-    padding: 0 !important;
-  }
-
-  .item-img-container {
-    height: 115px !important;
-    width: 100% !important;
-    margin-bottom: 6px !important;
-    border-radius: var(--radius-md) !important;
-    background: linear-gradient(180deg, #fff7df 0%, #fceecc 100%) !important;
-  }
-
-  .item-name {
-    font-size: var(--font-base) !important;
-    line-height: 1.25 !important;
-    margin-bottom: 4px !important;
-  }
-
-  .item-meta-box {
-    margin-bottom: 2px !important;
-  }
-
-  .item-meta-row {
-    padding: 1px 0 !important;
-    font-size: var(--font-xs) !important;
-  }
-
-  .item-cost-val, .item-stock-val {
-    font-size: var(--font-base) !important;
-  }
-
-  .stock-prefix {
-    display: inline !important;
-  }
-
-  /* Restore and properly style Catalog card footer actions on mobile */
-  .card-footer-actions {
-    display: flex !important;
-    flex-direction: column !important;
-    gap: 5px !important;
-    width: 100% !important;
-    margin-top: 6px !important;
-  }
-
-  .card-footer-actions > .btn-action {
-    height: 34px !important;
-    min-height: 34px !important;
-    font-size: var(--font-xs) !important;
-    font-weight: 700 !important;
-    padding: 0 6px !important;
-    border-radius: var(--radius-md) !important;
-    display: flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    gap: 4px !important;
-    width: 100% !important;
-  }
-
-  .card-sub-actions {
-    display: flex !important;
-    gap: 4px !important;
-    width: 100% !important;
-  }
-
-  .card-sub-actions .btn-action {
-    height: 30px !important;
-    min-height: 30px !important;
-    font-size: var(--font-xxs) !important;
-    font-weight: 600 !important;
-    padding: 0 4px !important;
-    border-radius: var(--radius-sm) !important;
-    display: flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    gap: 3px !important;
-  }
-
-  .card-sub-actions .btn-action:last-child {
-    flex: 0 0 30px !important;
-    padding: 0 !important;
-  }
 }
 
 /* ── POS Link Tooltip ── */

@@ -15,7 +15,7 @@
             <th class="col-price text-right">ราคาเบิก/หน่วย</th>
             <th class="col-qty text-center">{{ qtyColumnHeader }}</th>
             <th class="col-total text-right">รวมมูลค่า</th>
-            <th v-if="canAdjustItems" class="col-actions text-center" style="width: 140px;">การจัดการ</th>
+            <th v-if="canAdjustItems" class="col-actions text-center" style="width: 150px;">การจัดการ</th>
           </tr>
         </thead>
         <tbody>
@@ -41,12 +41,12 @@
               <button
                 v-if="it.quantity > 0"
                 type="button"
-                class="btn-action btn-action-edit btn-xs mx-auto"
+                class="btn-action btn-action-edit mx-auto"
                 title="ปรับยอดสินค้า / แจ้งของชำรุด"
                 @click="emit('adjust-item', it)"
               >
-                <i class="fa-solid fa-pen-to-square"></i>
-                <span>ปรับยอด/ของชำรุด</span>
+                <i class="fa-solid fa-sliders"></i>
+                <span>ปรับยอด</span>
               </button>
               <span v-else class="badge badge-neutral text-2xs">ยกเลิกแล้ว</span>
             </td>
@@ -98,11 +98,11 @@
         <div v-if="canAdjustItems && it.quantity > 0" class="flex justify-end pt-xs mt-xs border-t">
           <button
             type="button"
-            class="btn-action btn-action-edit btn-xs"
+            class="btn-action btn-action-edit"
             @click="emit('adjust-item', it)"
           >
-            <i class="fa-solid fa-pen-to-square"></i>
-            <span>ปรับยอด/ของชำรุด</span>
+            <i class="fa-solid fa-sliders"></i>
+            <span>ปรับยอด</span>
           </button>
         </div>
       </div>
@@ -129,105 +129,3 @@ defineProps({
 
 const emit = defineEmits(['adjust-item']);
 </script>
-
-<style scoped>
-.desktop-only-orders-table {
-  display: block;
-}
-
-.mobile-only-orders-list {
-  display: none !important;
-}
-
-.order-items-table-wrapper {
-  border: 1px solid var(--border-color);
-  border-radius: var(--radius-md);
-  overflow: hidden;
-  background: var(--card-bg, #ffffff);
-}
-
-.order-items-table {
-  width: 100%;
-  border-collapse: collapse;
-}
-
-.order-items-table th {
-  background: var(--bg-secondary) !important;
-  font-size: 13px !important;
-  font-weight: 600 !important;
-  color: var(--text-secondary) !important;
-  padding: 14px 20px !important;
-  border-bottom: 1px solid var(--border-color) !important;
-  letter-spacing: 0.02em;
-}
-
-.order-items-table td {
-  background: #ffffff;
-  padding: 16px 20px !important;
-  border-bottom: 1px solid var(--border-color-light) !important;
-  vertical-align: middle;
-  font-variant-numeric: tabular-nums;
-}
-
-.order-items-table tbody tr:last-child td {
-  border-bottom: none !important;
-}
-
-.order-items-table tbody tr:hover td {
-  background: rgba(139, 3, 19, 0.02);
-}
-
-.order-qty-pill {
-  display: inline-block;
-  padding: 3px 12px;
-  border-radius: var(--radius-full);
-  background: rgba(139, 3, 19, 0.07);
-  color: var(--primary);
-  font-size: var(--font-xs);
-}
-
-.order-notes-box {
-  background: var(--bg-secondary);
-  border: 1px dashed var(--border-color);
-  border-radius: var(--radius-md);
-  padding: 8px 14px;
-}
-
-@media (max-width: 640px) {
-  .desktop-only-orders-table {
-    display: none !important;
-  }
-
-  .mobile-only-orders-list {
-    display: flex !important;
-  }
-
-  .order-mobile-item-card {
-    background: #ffffff;
-    border: 1px solid var(--border-color);
-    border-radius: var(--radius-md);
-    padding: 10px 12px;
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
-    box-sizing: border-box;
-    width: 100%;
-    font-variant-numeric: tabular-nums;
-  }
-
-  .order-mobile-item-name {
-    line-height: 1.35;
-    word-break: break-word;
-  }
-
-  .order-mobile-item-sub {
-    line-height: 1.3;
-    word-break: break-word;
-    margin-top: 3px !important;
-  }
-
-  .order-mobile-item-bottom {
-    border-top: 1px dashed rgba(139, 3, 19, 0.15) !important;
-    margin-top: 12px !important;
-    padding-top: 9px !important;
-  }
-}
-</style>
