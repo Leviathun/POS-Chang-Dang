@@ -146,6 +146,7 @@
           </router-link>
 
           <router-link 
+            v-if="adminUser"
             to="/central-kitchen/partners" 
             class="sidebar-item" 
             active-class="active"
@@ -373,6 +374,7 @@
 
             <div 
               class="sheet-option-card" 
+              v-if="adminUser"
               :class="{ 'current': route.path === '/central-kitchen/partners' }"
               @click="navigateToManage('/central-kitchen/partners')"
             >

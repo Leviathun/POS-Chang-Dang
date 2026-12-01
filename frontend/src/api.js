@@ -203,6 +203,11 @@ const reports = {
     if (branchId) path += `&branch_id=${branchId}`;
     return request('GET', path);
   },
+  async branchComparison(params = {}) {
+    const clean = Object.entries(params).filter(([, v]) => v !== undefined && v !== null && v !== '');
+    const query = new URLSearchParams(clean).toString();
+    return request('GET', `/api/reports/branch-comparison${query ? `?${query}` : ''}`);
+  },
   async summary(branchId = null) {
     let path = '/api/reports/summary';
     if (branchId) path += `?branch_id=${branchId}`;
