@@ -1078,6 +1078,10 @@ ul, ol { list-style: none; }
 /* --- Utility Classes end --- */
 
 /* --- Table Typography Standardizations start --- */
+.table {
+  width: 100%;
+  border-collapse: collapse;
+}
 .table th {
   font-size: var(--font-base) !important;
   padding: 16px var(--space-md) !important;

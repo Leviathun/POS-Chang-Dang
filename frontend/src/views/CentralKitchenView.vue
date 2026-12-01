@@ -1593,7 +1593,7 @@
     <!-- ────────────────────────────────────────────────────────── -->
     <!-- TAB 4: PARTNERS & PROFIT (ระบบหุ้นส่วน & แบ่งกำไร 60/40) -->
     <!-- ────────────────────────────────────────────────────────── -->
-    <div v-if="activeTab === 'partners'" class="partners-section">
+    <div v-if="activeTab === 'partners' && isAdminUser" class="partners-section">
       <!-- Store Selector Header Card -->
       <div class="card mb-lg page-header-card partner-toolbar-card">
         <div class="page-header-left">
@@ -1606,6 +1606,7 @@
         </div>
 
         <DatePeriodFilter
+          v-if="partnerSubTab !== 'branch_compare'"
           branch-only
           v-model:branch-id="selectedPartnerBranch"
           :branches="retailBranches"
@@ -1632,10 +1633,24 @@
         >
           <i class="fa-solid fa-clock-rotate-left"></i> ประวัติปันผล
         </button>
+        <button 
+          type="button"
+          class="category-tab" 
+          :class="{ 'active': partnerSubTab === 'branch_compare' }"
+          @click="partnerSubTab = 'branch_compare'"
+        >
+          <i class="fa-solid fa-chart-column"></i> เปรียบเทียบสาขา &amp; วิเคราะห์กำไร
+        </button>
       </div>
 
+      <!-- SUB-TAB 3: เปรียบเทียบสาขา & วิเคราะห์กำไร (Owner Only) -->
+      <BranchComparisonAnalytics
+        v-if="partnerSubTab === 'branch_compare'"
+        :branches="retailBranches"
+      />
+
       <!-- Loading / Error States -->
-      <div v-if="isLoadingSettlement" class="flex flex-col gap-lg mb-lg">
+      <div v-else-if="isLoadingSettlement" class="flex flex-col gap-lg mb-lg">
         <!-- 4 Summary KPI Cards Skeleton -->
         <div class="financial-summary-grid">
           <div v-for="i in (partnerSubTab === 'partners' ? 4 : 3)" :key="i" class="summary-card">
@@ -3240,8 +3255,11 @@ import DatePeriodFilter from '../components/DatePeriodFilter.vue';
 import ReorderItemsPanel from '../components/ReorderItemsPanel.vue';
 import KitchenCatalogCart from '../components/KitchenCatalogCart.vue';
 import TransferOrderItems from '../components/TransferOrderItems.vue';
+import BranchComparisonAnalytics from '../components/BranchComparisonAnalytics.vue';
 import api from '../api';
-import { ui, compressImage, getToday, isTimeInRange, formatNumber, formatDateTime, getItemNameParts } from '../helpers';
+import { ui, isAdmin, compressImage, getToday, isTimeInRange, formatNumber, formatDateTime, getItemNameParts } from '../helpers';
+
+const isAdminUser = computed(() => isAdmin());
 
 const route = useRoute();
 const router = useRouter();
