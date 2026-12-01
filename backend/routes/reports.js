@@ -147,4 +147,28 @@ router.get('/summary', requireAuth, async (req, res) => {
   }
 });
 
+// ─── GET /branch-comparison — เปรียบเทียบสาขา & วิเคราะห์กำไร (Admin Only) ──
+router.get('/branch-comparison', requireAdmin, async (req, res) => {
+  try {
+    const data = await reportsService.getBranchComparison({
+      period_mode: req.query.period_mode,
+      date: req.query.date,
+      month: req.query.month,
+      year: req.query.year,
+      branch_ids: req.query.branch_ids
+    });
+
+    res.json({
+      success: true,
+      data
+    });
+  } catch (error) {
+    console.error('❌ Branch comparison report error:', error.message);
+    res.status(500).json({
+      success: false,
+      error: 'เกิดข้อผิดพลาดในการสร้างรายงานเปรียบเทียบสาขา'
+    });
+  }
+});
+
 module.exports = router;

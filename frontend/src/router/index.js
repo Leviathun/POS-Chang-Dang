@@ -1,6 +1,6 @@
 import { createRouter, createWebHashHistory } from 'vue-router'
 import Pos from '../views/Pos.vue'
-import { getUser, isManagerOrAdmin } from '../helpers'
+import { getUser, isAdmin, isManagerOrAdmin } from '../helpers'
 
 const requireLogin = (to, from, next) => (getUser() ? next() : next('/pos'))
 const requireManager = (to, from, next) => (isManagerOrAdmin() ? next() : next('/pos'))
@@ -80,6 +80,12 @@ const routes = [
 const router = createRouter({
   history: createWebHashHistory(),
   routes
+})
+
+router.beforeEach((to) => {
+  if (to.name === 'CentralKitchen' && to.params.tab === 'partners' && !isAdmin()) {
+    return isManagerOrAdmin() ? '/central-kitchen/catalog' : '/pos'
+  }
 })
 
 export default router

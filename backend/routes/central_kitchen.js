@@ -2,7 +2,7 @@ const express = require('express');
 const router = express.Router();
 const { getDb } = require('../config/database');
 const { mapCachedImages, isGeneratedImageUrl } = require('./images');
-const { attachUser, requireAuth, requireManagerOrAdmin } = require('../middleware/auth');
+const { attachUser, requireAuth, requireAdmin, requireManagerOrAdmin } = require('../middleware/auth');
 
 // All routes require authentication
 router.use(attachUser);
@@ -1303,7 +1303,7 @@ router.get('/history', async (req, res) => {
 // ─────────────────────────────────────────────────────────────
 
 // GET /api/central-kitchen/partners/:branchId — ดึงรายชื่อหุ้นส่วนของสาขา
-router.get('/partners/:branchId', async (req, res) => {
+router.get('/partners/:branchId', requireAdmin, async (req, res) => {
   try {
     const db = getDb();
     const branchId = req.params.branchId;
@@ -1339,7 +1339,7 @@ router.get('/partners/:branchId', async (req, res) => {
 });
 
 // POST /api/central-kitchen/partners/:branchId — เพิ่ม/แก้ไขหุ้นส่วน
-router.post('/partners/:branchId', requireManagerOrAdmin, async (req, res) => {
+router.post('/partners/:branchId', requireAdmin, async (req, res) => {
   try {
     const db = getDb();
     const branchId = req.params.branchId;
@@ -1373,7 +1373,7 @@ router.post('/partners/:branchId', requireManagerOrAdmin, async (req, res) => {
 });
 
 // GET /api/central-kitchen/profit-settlement — รายงานคำนวณกำไรและส่วนแบ่งปันผล
-router.get('/profit-settlement', async (req, res) => {
+router.get('/profit-settlement', requireAdmin, async (req, res) => {
   try {
     const db = getDb();
     const { branch_id, start_date, end_date } = req.query;
@@ -2059,7 +2059,7 @@ router.get('/waste-logs', async (req, res) => {
 });
 
 // POST /api/central-kitchen/payouts — บันทึกจ่ายเงินปันผลหุ้นส่วน
-router.post('/payouts', requireManagerOrAdmin, async (req, res) => {
+router.post('/payouts', requireAdmin, async (req, res) => {
   try {
     const db = getDb();
     const { branch_id, start_date, end_date, distributions, net_profit, note } = req.body;
@@ -2131,7 +2131,7 @@ router.post('/payouts', requireManagerOrAdmin, async (req, res) => {
 });
 
 // GET /api/central-kitchen/payouts — ดึงประวัติการจ่ายเงินปันผลของสาขา
-router.get('/payouts', async (req, res) => {
+router.get('/payouts', requireAdmin, async (req, res) => {
   try {
     const db = getDb();
     const { branch_id } = req.query;
