@@ -9,14 +9,31 @@ const getPublicBaseUrl = (req) => (req ? `${req.protocol}://${req.get('host')}` 
 
 const isGeneratedImageUrl = (url) => typeof url === 'string' && url.includes('/api/images/');
 
-const imageVersion = (dataUrl) => crypto.createHash('sha1').update(dataUrl).digest('hex').slice(0, 10);
+// Cache SHA-1 image version by compact fingerprint to avoid hashing MBs of base64 per request
+const imageHashCache = new Map();
+const imageVersion = (dataUrl, cacheKey = null) => {
+  if (cacheKey) {
+    const len = dataUrl.length;
+    const head = dataUrl.slice(0, 64);
+    const tail = dataUrl.slice(-64);
+    const cached = imageHashCache.get(cacheKey);
+    if (cached && cached.len === len && cached.head === head && cached.tail === tail) {
+      return cached.hash;
+    }
+    const hash = crypto.createHash('sha1').update(dataUrl).digest('hex').slice(0, 10);
+    if (imageHashCache.size > 500) imageHashCache.clear();
+    imageHashCache.set(cacheKey, { len, head, tail, hash });
+    return hash;
+  }
+  return crypto.createHash('sha1').update(dataUrl).digest('hex').slice(0, 10);
+};
 
 const toCachedImageUrl = (reqOrBase, table, id, imageUrl) => {
   if (!imageUrl || typeof imageUrl !== 'string' || !imageUrl.startsWith('data:image/')) {
     return imageUrl || null;
   }
   const base = typeof reqOrBase === 'string' ? reqOrBase : getPublicBaseUrl(reqOrBase);
-  return `${base}/api/images/${table}/${id}?v=${imageVersion(imageUrl)}`;
+  return `${base}/api/images/${table}/${id}?v=${imageVersion(imageUrl, `${table}:${id}`)}`;
 };
 
 const mapCachedImages = (req, table, rows, idField = 'id') => {
@@ -24,7 +41,7 @@ const mapCachedImages = (req, table, rows, idField = 'id') => {
   const base = getPublicBaseUrl(req);
   return rows.map((row) => (
     row && row.image_url && typeof row.image_url === 'string' && row.image_url.startsWith('data:image/')
-      ? { ...row, image_url: `${base}/api/images/${table}/${row[idField]}?v=${imageVersion(row.image_url)}` }
+      ? { ...row, image_url: `${base}/api/images/${table}/${row[idField]}?v=${imageVersion(row.image_url, `${table}:${row[idField]}`)}` }
       : row
   ));
 };

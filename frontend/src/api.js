@@ -5,15 +5,11 @@
 const BASE_URL = (import.meta.env.VITE_API_URL || window.location.origin).replace(/\/+$/, '');
 
 async function request(method, path, body, options = {}) {
-  let urlPath = path;
-  if (method === 'GET' && !urlPath.startsWith('/api/images/') && !urlPath.startsWith('/api/health')) {
-    const buster = `_cb=${Date.now()}`;
-    urlPath = urlPath.includes('?') ? `${urlPath}&${buster}` : `${urlPath}?${buster}`;
+  const url = `${BASE_URL}${path}`;
+  const headers = {};
+  if (body && method !== 'GET') {
+    headers['Content-Type'] = 'application/json';
   }
-  const url = `${BASE_URL}${urlPath}`;
-  const headers = {
-    'Content-Type': 'application/json',
-  };
 
   // Include user id from session
   const user = sessionStorage.getItem('pos_user');
@@ -38,6 +34,8 @@ async function request(method, path, body, options = {}) {
   const config = {
     method,
     headers,
+    // Prevent browser HTTP caching without mutating URL query params (preserves CORS preflight cache)
+    cache: 'no-store',
     signal: controller.signal,
     ...options,
   };

@@ -773,10 +773,7 @@ const submitCheckout = (paymentMethodType, cashReceivedVal) => {
         });
       }
 
-      // Clear cache and fetch fresh values in background
-      store.clearMenuCache();
-      store.clearStockCache();
-      store.fetchMenu(true).catch(e => console.error('Error fetching menu on order create:', e));
+      // Sync fresh stock counts once in background (also updates menuItems stock via store._applyStockRes)
       store.fetchStock(true).catch(e => console.error('Error fetching stock on order create:', e));
 
       ui.showToast(`ระบบบันทึกบิลและอัปเดตสต็อกเรียบร้อยแล้ว`, 'success');
