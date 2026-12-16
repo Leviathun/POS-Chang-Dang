@@ -1,6 +1,6 @@
 import { reactive } from 'vue';
 import api from './api';
-import { getToday, getCurrentMonth } from './helpers';
+import { getToday, getCurrentMonth, getUser } from './helpers';
 
 const sortByOrder = (a, b) => (a.sort_order !== b.sort_order ? (a.sort_order || 0) - (b.sort_order || 0) : a.id - b.id);
 
@@ -56,6 +56,19 @@ export const store = reactive({
       }
     } else {
       this.stockItems = Array.isArray(res?.data) ? res.data : (Array.isArray(res) ? res : []);
+    }
+    // Sync fresh stock into loaded menuItems so POS doesn't need to refetch /api/menu after sales
+    if (this.menuItems.length > 0 && this.stockItems.length > 0) {
+      const stockMap = new Map(this.stockItems.map(s => [Number(s.id), s]));
+      for (const m of this.menuItems) {
+        const s = stockMap.get(Number(m.id));
+        if (s) {
+          m.stock = s.quantity;
+          m.quantity = s.quantity;
+          m.raw_stock = s.raw_quantity;
+          m.raw_quantity = s.raw_quantity;
+        }
+      }
     }
   },
 
@@ -281,10 +294,12 @@ export const store = reactive({
         console.error('fetchSettingsData - auth.getBranches error:', e);
         return { success: false, data: [] };
       }),
-      api.auth.getUsers().catch(e => {
-        console.error('fetchSettingsData - auth.getUsers error:', e);
-        return { success: false, data: [] };
-      })
+      getUser()?.role === 'admin'
+        ? api.auth.getUsers().catch(e => {
+            console.error('fetchSettingsData - auth.getUsers error:', e);
+            return { success: false, data: [] };
+          })
+        : Promise.resolve({ success: true, data: [] })
     ]);
 
     const applySettingsTuple = ([setRes, brRes, usrRes]) => {

@@ -1,6 +1,8 @@
 // Server entry point for POS-Chang-Dang
 const path = require('path');
-require('dotenv').config({ path: path.join(__dirname, '..', '.env') });
+if (!process.env.VERCEL) {
+  require('dotenv').config({ path: path.join(__dirname, '..', '.env') });
+}
 
 // Catch uncaught exceptions and unhandled rejections to prevent server crash on connection timeouts
 process.on('unhandledRejection', (reason, promise) => {
@@ -12,7 +14,6 @@ process.on('uncaughtException', (err) => {
 
 const express = require('express');
 const cors = require('cors');
-const compression = require('compression');
 const { initDatabase } = require('./config/database');
 
 const app = express();
@@ -20,26 +21,32 @@ app.set('trust proxy', 1);
 const PORT = process.env.PORT || 3000;
 
 // ─── Middleware ────────────────────────────────────────────
-app.use(cors());
+// Cache CORS preflight (OPTIONS) in browser to avoid 2x Vercel invocations
+app.use(cors({ maxAge: 86400 }));
 
-// Gzip/Deflate compression for all responses (reduces payload by 70-85%)
-app.use(compression());
+// Vercel Edge handles Brotli/Gzip compression and static assets outside the Function
+if (!process.env.VERCEL) {
+  const compression = require('compression');
+  app.use(compression());
+}
 
 // JSON parser for all other routes
 app.use(express.json({ limit: '10mb' }));
 
-// Static files (PWA) - served from root dist/ folder
-app.use(express.static(path.join(__dirname, '..', 'dist'), {
-  maxAge: '365d',
-  immutable: true,
-  setHeaders: (res, filePath) => {
-    if (filePath.endsWith('index.html') || filePath.endsWith('sw.js') || filePath.endsWith('manifest.webmanifest')) {
-      res.set('Cache-Control', 'no-store, no-cache, must-revalidate, proxy-revalidate');
-      res.set('Pragma', 'no-cache');
-      res.set('Expires', '0');
+// Static files (PWA) - served from root dist/ folder in self-hosted/local mode
+if (!process.env.VERCEL) {
+  app.use(express.static(path.join(__dirname, '..', 'dist'), {
+    maxAge: '365d',
+    immutable: true,
+    setHeaders: (res, filePath) => {
+      if (filePath.endsWith('index.html') || filePath.endsWith('sw.js') || filePath.endsWith('manifest.webmanifest')) {
+        res.set('Cache-Control', 'no-store, no-cache, must-revalidate, proxy-revalidate');
+        res.set('Pragma', 'no-cache');
+        res.set('Expires', '0');
+      }
     }
-  }
-}));
+  }));
+}
 
 // Health check endpoint for UptimeRobot / Render keep-alive
 app.get('/api/health', (req, res) => res.json({ status: 'ok', time: new Date().toISOString() }));

@@ -2050,7 +2050,7 @@ router.get('/waste-logs', async (req, res) => {
 
     res.json({
       success: true,
-      data: logs || []
+      data: mapCachedImages(req, 'central_kitchen_items', logs || [], 'item_id')
     });
   } catch (error) {
     console.error('❌ Error fetching waste logs:', error);

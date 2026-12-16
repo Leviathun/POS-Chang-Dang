@@ -498,12 +498,8 @@ const selectBranch = (id) => {
     sessionStorage.setItem('last_pos_branch_id', String(id));
   }
   
-  // Clear cache and pre-warm/pre-fetch for the newly selected branch
+  // Clear cache for the newly selected branch; active view fetches only what it needs
   store.clearAllCache();
-  store.fetchMenu(true).catch(() => {});
-  store.fetchStock(true).catch(() => {});
-  store.fetchModifiers(true).catch(() => {});
-  store.fetchSettingsData(id, true).catch(() => {});
 };
 
 const route = useRoute();
@@ -741,19 +737,6 @@ const handleLogout = async () => {
   }
 };
 
-// Global Events / Init
-const loadSettings = async () => {
-  try {
-    const res = await api.settings.getAll();
-    if (res.success) {
-      shopSettings.value = res.data;
-    }
-  } catch (e) {
-    console.warn('⚠️ Could not load settings:', e.message);
-  }
-};
-
-
 // Load branches list for login screen
 const loadBranches = async () => {
   isLoadingBranches.value = true;
@@ -766,11 +749,6 @@ const loadBranches = async () => {
       }
       if (selectedBranch.value) {
         sessionStorage.setItem('selected_branch_id', String(selectedBranch.value));
-        // Pre-warm Turso DB connection and preload cache in the background for this default branch
-        store.fetchMenu().catch(() => {});
-        store.fetchStock().catch(() => {});
-        store.fetchModifiers().catch(() => {});
-        store.fetchSettingsData(selectedBranch.value).catch(() => {});
       }
     }
   } catch (e) {
@@ -858,7 +836,6 @@ const initDragToScroll = () => {
 
 onMounted(() => {
   user.value = getUser();
-  loadSettings();
   loadBranches();
   initDragToScroll();
 

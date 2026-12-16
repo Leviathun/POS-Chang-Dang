@@ -1091,38 +1091,12 @@ const handleCheckout = () => {
   }
 };
 
-// Callback when payment completes successfully
-const onPaymentSuccess = async () => {
-  // Deduct stock locally in the store to keep POS stock counts updated instantly
-  cart.value.forEach((cartItem, itemId) => {
-    // Deduct stock for the menu item
-    const mItem = store.menuItems.find(m => m.id === cartItem.item.id);
-    if (mItem && mItem.stock !== null) {
-      store.updateStock(cartItem.item.id, Math.max(0, mItem.stock - cartItem.quantity));
-    }
-    
-    // Deduct ingredients if custom options exist
-    if (cartItem.item.options && Array.isArray(cartItem.item.options.selected_items)) {
-      cartItem.item.options.selected_items.forEach(ing => {
-        const ingItem = store.menuItems.find(m => m.id === Number(ing.id));
-        if (ingItem && ingItem.stock !== null) {
-          const deductAmount = Number(ing.weight) * cartItem.quantity;
-          store.updateStock(ing.id, Math.max(0, ingItem.stock - deductAmount));
-        }
-      });
-    }
-  });
-
+// Callback when payment completes successfully (PaymentModal already updated stock & synced in background)
+const onPaymentSuccess = () => {
   cart.value = new Map();
   clearDiscount();
   cartExpanded.value = false;
   showPaymentModal.value = false;
-
-  // Clear menu/stock cache and fetch fresh values from the server in the background
-  store.clearMenuCache();
-  store.clearStockCache();
-  store.fetchMenu(true).catch(e => console.error('Error fetching menu on payment success:', e));
-  store.fetchStock(true).catch(e => console.error('Error fetching stock on payment success:', e));
 };
 
 // Load Menu & Categories from API
@@ -1138,10 +1112,6 @@ const loadMenuData = async () => {
         console.warn('Failed to load stock threshold:', err);
       })
     ]);
-
-    // Trigger background fetch with force reload to sync with the server without delaying page load/rendering
-    store.fetchMenu(true).catch(err => console.warn('Background menu reload failed:', err));
-    store.fetchStock(true).catch(err => console.warn('Background stock reload failed:', err));
   } catch (error) {
     console.error('Failed to load initial POS data:', error);
   }
