@@ -1,6 +1,5 @@
 const express = require('express');
 const router = express.Router();
-const ExcelJS = require('exceljs');
 const { getDb } = require('../config/database');
 const { attachUser, requireAdmin } = require('../middleware/auth');
 
@@ -609,6 +608,7 @@ router.get('/backup/csv-summary', requireAdmin, async (req, res) => {
     });
 
     // ── 3. สร้างไฟล์ Excel Workbook 7 แถบย่อย (7 Sheets) พร้อม Auto-Fit คอลัมน์ & Excel Formulas ──
+    const ExcelJS = require('exceljs');
     const workbook = new ExcelJS.Workbook();
     workbook.creator = 'POS Chang Dang';
     workbook.created = new Date();

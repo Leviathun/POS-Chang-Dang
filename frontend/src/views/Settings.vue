@@ -1878,8 +1878,6 @@ onMounted(() => {
     selectedSettingsBranchId.value = currentUser.value.branch_id;
   }
   loadShopSettings();
-  loadBranches();
-  loadUsersData();
   loadPrinterSettings();
   window.addEventListener('click', closeSettingsDropdowns);
 });
